@@ -2,6 +2,30 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/TheLostSignal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/TheLostSignal/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/TheLostSignal/styles.css",
+      "destination": "/styles.css"
+    },
+    {
+      "source": "/TheLostSignal/get-flag",
+      "destination": "/api/challenge?route=get-flag"
+    },
+    {
+      "source": "/TheLostSignal/hidden/access/:secret",
+      "destination": "/api/challenge?route=hidden&secret=:secret"
+    },
+    {
+      "source": "/TheLostSignal/not-here",
+      "destination": "/not-here.html"
+    },
+    {
       "source": "/get-flag",
       "destination": "/api/challenge?route=get-flag"
     },

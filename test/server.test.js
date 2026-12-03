@@ -50,7 +50,7 @@ test("Vercel function preserves the redirect and direct flag responses", () => {
   try {
     const redirect = invoke({ route: "get-flag" });
     assert.equal(redirect.statusCode, 302);
-    assert.equal(redirect.headers.Location, `/hidden/access/${secretPath}`);
+    assert.equal(redirect.headers.Location, `/TheLostSignal/hidden/access/${secretPath}`);
 
     const direct = invoke({ route: "hidden", secret: secretPath });
     assert.equal(direct.statusCode, 200);
@@ -82,18 +82,18 @@ after(async () => {
 });
 
 test("landing page is served without disclosing the hidden path or flag", async () => {
-  const response = await fetch(baseUrl);
+  const response = await fetch(`${baseUrl}/TheLostSignal`);
   const html = await response.text();
 
   assert.equal(response.status, 200);
   assert.match(html, /The Lost Signal/);
-  assert.match(html, /action="\/get-flag" method="get"/);
+  assert.match(html, /action="\/TheLostSignal\/get-flag" method="get"/);
   assert.doesNotMatch(html, new RegExp(secretPath));
   assert.doesNotMatch(html, new RegExp(flag));
 });
 
 test("responsive stylesheet is served without disclosing challenge secrets", async () => {
-  const response = await fetch(`${baseUrl}/styles.css`);
+  const response = await fetch(`${baseUrl}/TheLostSignal/styles.css`);
   const css = await response.text();
 
   assert.equal(response.status, 200);
@@ -104,10 +104,10 @@ test("responsive stylesheet is served without disclosing challenge secrets", asy
 });
 
 test("redirect chain reaches the decoy, while direct access returns the flag", async () => {
-  const initial = await fetch(`${baseUrl}/get-flag`, { redirect: "manual" });
+  const initial = await fetch(`${baseUrl}/TheLostSignal/get-flag`, { redirect: "manual" });
 
   assert.equal(initial.status, 302);
-  assert.equal(initial.headers.get("location"), `/hidden/access/${secretPath}`);
+  assert.equal(initial.headers.get("location"), `/TheLostSignal/hidden/access/${secretPath}`);
 
   const cookie = initial.headers.get("set-cookie").split(";", 1)[0];
   const chained = await fetch(new URL(initial.headers.get("location"), baseUrl), {
@@ -115,7 +115,7 @@ test("redirect chain reaches the decoy, while direct access returns the flag", a
     redirect: "manual",
   });
   assert.equal(chained.status, 302);
-  assert.equal(chained.headers.get("location"), "/not-here");
+  assert.equal(chained.headers.get("location"), "/TheLostSignal/not-here");
 
   const decoy = await fetch(new URL(chained.headers.get("location"), baseUrl));
   const decoyHtml = await decoy.text();
@@ -128,4 +128,11 @@ test("redirect chain reaches the decoy, while direct access returns the flag", a
   const direct = await fetch(`${baseUrl}${initial.headers.get("location")}`);
   assert.equal(direct.status, 200);
   assert.equal(await direct.text(), flag);
+});
+
+test("legacy root routes remain available", async () => {
+  const response = await fetch(`${baseUrl}/get-flag`, { redirect: "manual" });
+
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), `/hidden/access/${secretPath}`);
 });

@@ -12,7 +12,7 @@ $env:LOST_SIGNAL_PATH = 'your-opaque-path-at-least-16-chars'
 npm start
 ```
 
-Open `http://localhost:3000`. Both values are required; neither has a code default.
+Open `http://localhost:3000/TheLostSignal`. Both values are required; neither has a code default. The original root route remains available locally.
 
 `PORT` and `HOST` can also be set for the hosting environment. `LOST_SIGNAL_PATH` must be 16-128 letters, digits, underscores, or hyphens. Neither secret is included in the files served to the browser or committed in this package.
 
@@ -34,8 +34,12 @@ This package includes a Vercel Node Function and rewrites in `api/challenge.js` 
 
 1. Import the repository into Vercel. If deploying this package from a larger repository, set the Vercel project's **Root Directory** to `TheLostSignal`.
 2. In **Project Settings → Environment Variables**, add `LOST_SIGNAL_FLAG` and `LOST_SIGNAL_PATH` as Secrets for Production (and Preview if needed). Use a path value of 16-128 letters, digits, underscores, or hyphens. Do not commit either value.
-3. Deploy or redeploy after setting the variables. Open the deployment URL; `/` serves the challenge.
+3. Deploy or redeploy after setting the variables. Open `https://<your-project>.vercel.app/TheLostSignal`.
 
 The function is stateless, so it works across separate serverless invocations. Vercel's `Secure` cookie attribute is enabled automatically. For local Vercel routing, set `LOST_SIGNAL_FLAG` in your shell or pull the project's environment with the Vercel CLI, then run `npx vercel dev` from this directory. The regular `npm start` server remains available for local tests.
 
-The hidden route is not in the landing page HTML, CSS, or client-side code; the Vercel function and rewrite configuration remain server-side. The challenge intentionally reveals the route in the `/get-flag` response's `Location` header, so it is visible in Burp and the browser's Network panel, but not in View Source or the page DOM.
+The hidden route is not in the landing page HTML, CSS, or client-side code; the Vercel function and rewrite configuration remain server-side. The challenge intentionally reveals the route in the `/TheLostSignal/get-flag` response's `Location` header, so it is visible in Burp and the browser's Network panel, but not in View Source or the page DOM.
+
+### Adding another challenge path
+
+Give each challenge its own URL prefix (for example, `/AnotherChallenge`) and its own frontend files and server-side routes. Add Vercel rewrites for that prefix before the legacy root rewrites, route its backend requests to a handler, and keep asset links, form actions, redirect locations, and cookie paths under that prefix. Configure unique environment variable names for each challenge's flag and secret path.

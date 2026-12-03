@@ -4,6 +4,7 @@ const path = require("node:path");
 
 const PUBLIC_DIR = path.join(__dirname, "public");
 const CHAIN_COOKIE = "lost_signal_chain";
+const CHALLENGE_BASE_PATH = "/TheLostSignal";
 
 function readConfig(env = process.env) {
   const secretPath = env.LOST_SIGNAL_PATH || "";
@@ -52,13 +53,13 @@ function sendMethodNotAllowed(res) {
   res.end();
 }
 
-function handleGetFlag(req, res, config = readConfig()) {
+function handleGetFlag(req, res, config = readConfig(), basePath = "") {
   if (req.method !== "GET") {
     sendMethodNotAllowed(res);
     return;
   }
 
-  const hiddenPath = `/hidden/access/${config.secretPath}`;
+  const hiddenPath = `${basePath}/hidden/access/${config.secretPath}`;
   const cookiePath = `Path=${hiddenPath}`;
   const secureCookie =
     process.env.NODE_ENV === "production" || process.env.VERCEL === "1" ? "; Secure" : "";
@@ -71,7 +72,13 @@ function handleGetFlag(req, res, config = readConfig()) {
   res.end();
 }
 
-function handleHiddenAccess(req, res, config = readConfig(), requestedSecret = config.secretPath) {
+function handleHiddenAccess(
+  req,
+  res,
+  config = readConfig(),
+  requestedSecret = config.secretPath,
+  basePath = "",
+) {
   if (req.method !== "GET") {
     sendMethodNotAllowed(res);
     return;
@@ -82,7 +89,7 @@ function handleHiddenAccess(req, res, config = readConfig(), requestedSecret = c
     return;
   }
 
-  const hiddenPath = `/hidden/access/${config.secretPath}`;
+  const hiddenPath = `${basePath}/hidden/access/${config.secretPath}`;
   const cookiePath = `Path=${hiddenPath}`;
   const secureCookie =
     process.env.NODE_ENV === "production" || process.env.VERCEL === "1" ? "; Secure" : "";
@@ -92,7 +99,7 @@ function handleHiddenAccess(req, res, config = readConfig(), requestedSecret = c
   if (followedRedirect) {
     res.writeHead(302, {
       "Cache-Control": "no-store",
-      Location: "/not-here",
+      Location: `${basePath}/not-here`,
       "Set-Cookie": `${CHAIN_COOKIE}=; ${cookiePath}; HttpOnly; SameSite=Lax; Max-Age=0${secureCookie}`,
     });
     res.end();
@@ -107,7 +114,6 @@ function handleHiddenAccess(req, res, config = readConfig(), requestedSecret = c
 }
 
 function handleRequest(req, res, config = readConfig()) {
-  const hiddenPath = `/hidden/access/${config.secretPath}`;
   const requestPath = (req.url || "/").split("?")[0];
 
   if (req.method !== "GET") {
@@ -115,27 +121,34 @@ function handleRequest(req, res, config = readConfig()) {
     return;
   }
 
-  if (requestPath === "/") {
+  const basePath = requestPath === CHALLENGE_BASE_PATH ||
+    requestPath.startsWith(`${CHALLENGE_BASE_PATH}/`)
+    ? CHALLENGE_BASE_PATH
+    : "";
+  const routePath = basePath ? requestPath.slice(basePath.length) || "/" : requestPath;
+  const hiddenPath = `${basePath}/hidden/access/${config.secretPath}`;
+
+  if (routePath === "/") {
     sendAsset(res, "index.html", "text/html; charset=utf-8");
     return;
   }
 
-  if (requestPath === "/styles.css") {
+  if (routePath === "/styles.css") {
     sendAsset(res, "styles.css", "text/css; charset=utf-8");
     return;
   }
 
-  if (requestPath === "/get-flag") {
-    handleGetFlag(req, res, config);
+  if (routePath === "/get-flag") {
+    handleGetFlag(req, res, config, basePath);
     return;
   }
 
-  if (requestPath === hiddenPath) {
-    handleHiddenAccess(req, res, config);
+  if (routePath === `/hidden/access/${config.secretPath}`) {
+    handleHiddenAccess(req, res, config, config.secretPath, basePath);
     return;
   }
 
-  if (requestPath === "/not-here") {
+  if (routePath === "/not-here") {
     sendAsset(res, "not-here.html", "text/html; charset=utf-8");
     return;
   }

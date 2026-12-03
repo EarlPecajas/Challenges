@@ -6,12 +6,12 @@ module.exports = (req, res) => {
   const config = readConfig();
 
   if (route === "get-flag") {
-    handleGetFlag(req, res, config);
+    handleGetFlag(req, res, config, "/TheLostSignal");
     return;
   }
 
   if (route === "hidden" && typeof secret === "string") {
-    handleHiddenAccess(req, res, config, secret);
+    handleHiddenAccess(req, res, config, secret, "/TheLostSignal");
     return;
   }
 
