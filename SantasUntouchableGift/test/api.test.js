@@ -4,7 +4,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const flagHandler = require("../../api/santas-flag");
 
-function invoke(method) {
+function invoke(method, headers = {}) {
   const response = {
     statusCode: 0,
     headers: {},
@@ -18,7 +18,7 @@ function invoke(method) {
     },
   };
 
-  flagHandler({ method }, response);
+  flagHandler({ method, headers }, response);
   return response;
 }
 
@@ -32,7 +32,17 @@ test("flag endpoint only accepts POST and reads its value from the environment",
     assert.equal(getResponse.statusCode, 405);
     assert.equal(getResponse.body.includes(testFlag), false);
 
-    const postResponse = invoke("POST");
+    const mobileResponse = invoke("POST", {
+      "sec-ch-ua-mobile": "?1",
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)",
+    });
+    assert.equal(mobileResponse.statusCode, 403);
+    assert.equal(JSON.parse(mobileResponse.body).error, "This challenge requires a desktop browser.");
+
+    const postResponse = invoke("POST", {
+      "sec-ch-ua-mobile": "?0",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    });
     assert.equal(postResponse.statusCode, 200);
     assert.equal(JSON.parse(postResponse.body).flag, testFlag);
     assert.equal(postResponse.headers["Cache-Control"], "no-store");
