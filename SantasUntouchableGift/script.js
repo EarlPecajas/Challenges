@@ -62,7 +62,12 @@ function findGiftPosition(pointerX, pointerY) {
 }
 
 function moveGiftAwayFromPointer(event) {
-  if (!desktopPointer.matches || prefersReducedMotion || giftOpened) {
+  if (
+    !stage.hasAttribute("onpointermove")
+    || !desktopPointer.matches
+    || prefersReducedMotion
+    || giftOpened
+  ) {
     return;
   }
 
