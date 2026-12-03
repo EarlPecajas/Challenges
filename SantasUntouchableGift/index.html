@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071426">
+    <meta name="description" content="A little Christmas Eve gift from Santa's workshop.">
+    <title>Santa's Untouchable Gift</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+    <div class="light-string" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <main class="page-shell">
+      <header class="topline">
+        <a class="workshop-mark" href="./" aria-label="Santa's workshop home">
+          <span class="mark-star" aria-hidden="true">✦</span>
+          <span>NORTH POLE <span class="mark-divider">/</span> WORKSHOP</span>
+        </a>
+        <span class="eve-label"><span class="eve-dot"></span> CHRISTMAS EVE</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="kicker"><span aria-hidden="true">✧</span> A LITTLE MAGIC, JUST FOR YOU <span aria-hidden="true">✧</span></p>
+        <h1 id="page-title">Santa's <span>Untouchable</span> Gift</h1>
+        <p class="description">
+          Santa has left you a special present, and it's right there waiting to be opened!
+        </p>
+        <p class="instruction">Move closer and click the gift to unwrap it!</p>
+      </section>
+
+      <section class="workshop-scene" aria-label="Santa's snowy workshop">
+        <div class="tree tree-left" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+        <div class="tree tree-right" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+        <div class="scene-glow" aria-hidden="true"></div>
+        <div class="stage" id="gift-stage">
+          <div class="snowbank" aria-hidden="true"></div>
+          <button class="gift" id="gift" type="button" aria-label="Open Santa's present">
+            <span class="gift-bow" aria-hidden="true"><i></i><b></b></span>
+            <span class="gift-lid" aria-hidden="true"><i></i></span>
+            <span class="gift-box" aria-hidden="true">
+              <i class="box-ribbon"></i>
+              <i class="box-shine"></i>
+            </span>
+            <span class="gift-shadow" aria-hidden="true"></span>
+          </button>
+          <div class="sparkle sparkle-one" aria-hidden="true">✦</div>
+          <div class="sparkle sparkle-two" aria-hidden="true">✧</div>
+          <div class="sparkle sparkle-three" aria-hidden="true">✦</div>
+        </div>
+        <p class="santa-note"><span class="note-star" aria-hidden="true">✦</span> Santa says this one's special. Don't let it get away! <span class="note-star" aria-hidden="true">✦</span></p>
+      </section>
+
+      <section class="reveal" id="reveal" aria-live="polite" aria-labelledby="success-title" hidden>
+        <p class="reveal-kicker">A CHRISTMAS MIRACLE <span aria-hidden="true">✧</span></p>
+        <h2 id="success-title">You did it!</h2>
+        <p class="success-message">You did it! Santa's secret present is finally yours!</p>
+        <div class="flag-row">
+          <code id="flag-value"></code>
+          <button class="copy-button" id="copy-flag" type="button">COPY FLAG</button>
+        </div>
+        <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      </section>
+
+      <footer class="footer-note">
+        <span aria-hidden="true">❄</span>
+        <span>MADE WITH A LITTLE NORTH POLE MAGIC</span>
+        <span aria-hidden="true">❄</span>
+      </footer>
+    </main>
+  </body>
+</html>

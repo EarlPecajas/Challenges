@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { after, before, test } = require("node:test");
 const { createServer, readConfig } = require("../server");
-const vercelHandler = require("../api/challenge");
+const vercelHandler = require("../../api/challenge");
 
 const secretPath = "test-only-path-6d91a8f4";
 const flag = "Pwngenius{test_flag}";

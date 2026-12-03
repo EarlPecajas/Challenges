@@ -4,7 +4,7 @@ const path = require("node:path");
 
 const PUBLIC_DIR = path.join(__dirname, "public");
 const CHAIN_COOKIE = "lost_signal_chain";
-const CHALLENGE_BASE_PATH = "/TheLostSignal";
+const CHALLENGE_BASE_PATHS = ["/TheLostSignal", "/challenges/TheLostSignal"];
 
 function readConfig(env = process.env) {
   const secretPath = env.LOST_SIGNAL_PATH || "";
@@ -121,10 +121,9 @@ function handleRequest(req, res, config = readConfig()) {
     return;
   }
 
-  const basePath = requestPath === CHALLENGE_BASE_PATH ||
-    requestPath.startsWith(`${CHALLENGE_BASE_PATH}/`)
-    ? CHALLENGE_BASE_PATH
-    : "";
+  const basePath = CHALLENGE_BASE_PATHS.find(
+    (prefix) => requestPath === prefix || requestPath.startsWith(`${prefix}/`),
+  ) || "";
   const routePath = basePath ? requestPath.slice(basePath.length) || "/" : requestPath;
   const hiddenPath = `${basePath}/hidden/access/${config.secretPath}`;
 

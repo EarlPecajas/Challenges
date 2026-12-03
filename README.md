@@ -1,45 +1,44 @@
-# The Lost Signal
+# Pwngenius Challenges
 
-Pwngenius challenge package: Web Exploitation, Easy, 30 points.
+Each challenge has its own folder at the repository root:
 
-## Run locally
+- `TheLostSignal/`
+- `SantasUntouchableGift/`
 
-Requires Node.js 18 or newer. From this directory:
+Vercel builds static files from both challenge folders into `dist/`. Shared deployment configuration and the serverless adapter remain at the repository root.
+
+## Local checks
+
+Requires Node.js 18 or newer.
 
 ```powershell
-$env:LOST_SIGNAL_FLAG = 'Pwngenius{your_flag}'
-$env:LOST_SIGNAL_PATH = 'your-opaque-path-at-least-16-chars'
-npm start
+npm test
+npm run build
 ```
 
-Open `http://localhost:3000/TheLostSignal`. Both values are required; neither has a code default. The original root route remains available locally.
+The Santa mini-game is static. After building, serve the output with:
 
-`PORT` and `HOST` can also be set for the hosting environment. `LOST_SIGNAL_PATH` must be 16-128 letters, digits, underscores, or hyphens. Neither secret is included in the files served to the browser or committed in this package.
+```powershell
+python -m http.server 8000 --directory dist
+```
 
-Run the HTTP workflow tests with `npm test`.
+Then open `http://localhost:8000/SantasUntouchableGift/`.
 
-## Burp Suite verification
+For the full Lost Signal backend flow, configure `LOST_SIGNAL_FLAG` and `LOST_SIGNAL_PATH`, then run:
 
-1. Configure the browser to proxy through Burp and open the landing page.
-2. Enable Proxy interception, then click **GET THE FLAG**.
-3. Forward the request if needed, and intercept the `/get-flag` response. Confirm it is `302 Found` and copy the path from its `Location` header.
-4. Forward the response. The browser follows the redirect and reaches the decoy page.
-5. Paste the copied path into the address bar on the same origin. The one-use chain cookie is cleared during the redirect to the decoy, so this direct request returns the flag.
+```powershell
+npm --prefix TheLostSignal start
+```
 
-If you do not forward the intercepted response, the browser has not received its cookie; visiting the copied path directly still returns the flag.
+Open `http://localhost:3000/TheLostSignal`.
 
-## Deploy to Vercel
+## Vercel
 
-This package includes a Vercel Node Function and rewrites in `api/challenge.js` and `vercel.json`; Vercel serves the landing page and stylesheet from `public/`.
+Keep the Vercel project Root Directory at the repository root. `vercel.json` runs `npm run build`, publishes `dist/`, and routes both challenge prefixes. Configure `LOST_SIGNAL_FLAG` and `LOST_SIGNAL_PATH` in Vercel as sensitive environment variables; never commit them.
 
-1. Import the repository into Vercel. If deploying this package from a larger repository, set the Vercel project's **Root Directory** to `TheLostSignal`.
-2. In **Project Settings → Environment Variables**, add `LOST_SIGNAL_FLAG` and `LOST_SIGNAL_PATH` as Secrets for Production (and Preview if needed). Use a path value of 16-128 letters, digits, underscores, or hyphens. Do not commit either value.
-3. Deploy or redeploy after setting the variables. Open `https://<your-project>.vercel.app/TheLostSignal`.
+Production URLs:
 
-The function is stateless, so it works across separate serverless invocations. Vercel's `Secure` cookie attribute is enabled automatically. For local Vercel routing, set `LOST_SIGNAL_FLAG` in your shell or pull the project's environment with the Vercel CLI, then run `npx vercel dev` from this directory. The regular `npm start` server remains available for local tests.
+- `/TheLostSignal/`
+- `/SantasUntouchableGift/`
 
-The hidden route is not in the landing page HTML, CSS, or client-side code; the Vercel function and rewrite configuration remain server-side. The challenge intentionally reveals the route in the `/TheLostSignal/get-flag` response's `Location` header, so it is visible in Burp and the browser's Network panel, but not in View Source or the page DOM.
-
-### Adding another challenge path
-
-Give each challenge its own URL prefix (for example, `/AnotherChallenge`) and its own frontend files and server-side routes. Add Vercel rewrites for that prefix before the legacy root rewrites, route its backend requests to a handler, and keep asset links, form actions, redirect locations, and cookie paths under that prefix. Configure unique environment variable names for each challenge's flag and secret path.
+The earlier `/challenges/...` URLs remain available as aliases.

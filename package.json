@@ -1,11 +1,11 @@
 {
-  "name": "the-lost-signal",
+  "name": "pwngenius-challenges",
   "version": "1.0.0",
   "private": true,
-  "description": "Pwngenius web exploitation CTF challenge",
+  "description": "Pwngenius CTF challenges and Vercel deployment",
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test"
+    "build": "node scripts/build.js",
+    "test": "npm --prefix TheLostSignal test"
   },
   "engines": {
     "node": ">=18"

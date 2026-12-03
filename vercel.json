@@ -1,17 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/TheLostSignal/index.html"
+    },
+    {
       "source": "/TheLostSignal",
-      "destination": "/index.html"
+      "destination": "/TheLostSignal/index.html"
     },
     {
       "source": "/TheLostSignal/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/TheLostSignal/styles.css",
-      "destination": "/styles.css"
+      "destination": "/TheLostSignal/index.html"
     },
     {
       "source": "/TheLostSignal/get-flag",
@@ -23,7 +25,47 @@
     },
     {
       "source": "/TheLostSignal/not-here",
-      "destination": "/not-here.html"
+      "destination": "/TheLostSignal/not-here.html"
+    },
+    {
+      "source": "/challenges/TheLostSignal",
+      "destination": "/TheLostSignal/index.html"
+    },
+    {
+      "source": "/challenges/TheLostSignal/",
+      "destination": "/TheLostSignal/index.html"
+    },
+    {
+      "source": "/challenges/TheLostSignal/styles.css",
+      "destination": "/TheLostSignal/styles.css"
+    },
+    {
+      "source": "/challenges/TheLostSignal/get-flag",
+      "destination": "/api/challenge?route=get-flag"
+    },
+    {
+      "source": "/challenges/TheLostSignal/hidden/access/:secret",
+      "destination": "/api/challenge?route=hidden&secret=:secret"
+    },
+    {
+      "source": "/challenges/TheLostSignal/not-here",
+      "destination": "/TheLostSignal/not-here.html"
+    },
+    {
+      "source": "/SantasUntouchableGift",
+      "destination": "/SantasUntouchableGift/index.html"
+    },
+    {
+      "source": "/SantasUntouchableGift/",
+      "destination": "/SantasUntouchableGift/index.html"
+    },
+    {
+      "source": "/challenges/SantasUntouchableGift",
+      "destination": "/SantasUntouchableGift/index.html"
+    },
+    {
+      "source": "/challenges/SantasUntouchableGift/",
+      "destination": "/SantasUntouchableGift/index.html"
     },
     {
       "source": "/get-flag",
@@ -35,7 +77,7 @@
     },
     {
       "source": "/not-here",
-      "destination": "/not-here.html"
+      "destination": "/TheLostSignal/not-here.html"
     }
   ]
 }
