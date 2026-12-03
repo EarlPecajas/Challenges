@@ -1,0 +1,232 @@
+:root {
+  color-scheme: dark;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  background: #080d16;
+  color: #eef4fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(12, 82, 122, 0.17), transparent 49%),
+    #080d16;
+}
+
+body::before {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  inset: 0;
+  opacity: 0.18;
+  background-image: linear-gradient(rgba(102, 160, 194, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(102, 160, 194, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 76%);
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 100vh;
+  padding: 28px 20px;
+  place-items: center;
+}
+
+.signal-card {
+  width: min(100%, 590px);
+  padding: 56px 58px 42px;
+  text-align: center;
+  border: 1px solid rgba(123, 177, 209, 0.15);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(15, 25, 39, 0.94), rgba(9, 16, 27, 0.95));
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.32), 0 0 64px rgba(14, 110, 155, 0.08);
+  animation: arrive 700ms ease-out both;
+}
+
+.signal-mark {
+  display: flex;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 28px;
+}
+
+.signal-mark span {
+  width: 3px;
+  border-radius: 4px;
+  background: #36c7ee;
+  box-shadow: 0 0 12px rgba(54, 199, 238, 0.55);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.signal-mark span:nth-child(1),
+.signal-mark span:nth-child(3) {
+  height: 13px;
+  animation-delay: 180ms;
+}
+
+.signal-mark span:nth-child(2) {
+  height: 28px;
+}
+
+.eyebrow,
+.status {
+  font-family: "DM Mono", Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.eyebrow {
+  margin: 0 0 13px;
+  color: #49c9eb;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 7vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+}
+
+.message {
+  max-width: 410px;
+  margin: 20px auto 32px;
+  color: #9cabbc;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+form {
+  margin: 0;
+}
+
+.action-button {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 25px;
+  border: 1px solid rgba(91, 220, 247, 0.78);
+  border-radius: 7px;
+  background: linear-gradient(110deg, #0d8eba, #13a5c9);
+  box-shadow: 0 0 24px rgba(21, 179, 217, 0.19);
+  color: #f5fcff;
+  cursor: pointer;
+  font: 700 12px "DM Mono", Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.action-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(110deg, #0e9bc9, #18b9dd);
+  box-shadow: 0 0 32px rgba(21, 179, 217, 0.34);
+}
+
+.action-button:focus-visible {
+  outline: 2px solid #b5f2ff;
+  outline-offset: 4px;
+}
+
+.action-button span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 34px 0 0;
+  color: #607487;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #39d6ac;
+  box-shadow: 0 0 10px rgba(57, 214, 172, 0.7);
+}
+
+.decoy-card {
+  animation-duration: 850ms;
+}
+
+.decoy-message {
+  margin-top: 21px;
+}
+
+.retry-button {
+  min-width: 174px;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scaleY(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@media (max-width: 540px) {
+  .screen {
+    padding: 18px 14px;
+  }
+
+  .signal-card {
+    padding: 43px 23px 34px;
+    border-radius: 14px;
+  }
+
+  .message {
+    font-size: 14px;
+  }
+
+  .action-button {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

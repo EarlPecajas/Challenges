@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/get-flag",
+      "destination": "/api/challenge?route=get-flag"
+    },
+    {
+      "source": "/hidden/access/:secret",
+      "destination": "/api/challenge?route=hidden&secret=:secret"
+    },
+    {
+      "source": "/not-here",
+      "destination": "/not-here.html"
+    }
+  ]
+}
