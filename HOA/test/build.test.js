@@ -32,6 +32,10 @@ test("every house route exists and House23 contains the hidden flag", () => {
   const secretPage = fs.readFileSync(path.join(outputDirectory, "House23.html"), "utf8");
   assert.match(secretPage, /Hi, I am the secret homeowner!/);
   assert.match(secretPage, /pwngenius\{s3cr3t_h0m3_0wn3r_f0und\}/);
+
+  const homeownerPage = fs.readFileSync(path.join(outputDirectory, "House1.html"), "utf8");
+  assert.match(homeownerPage, /HOMEOWNER PROFILE/);
+  assert.doesNotMatch(homeownerPage, /profile-number|HOME 1/i);
 });
 
 test("Vercel routes clean HOA pages and house URLs to their static files", () => {

@@ -589,16 +589,6 @@ p {
   background: linear-gradient(155deg, #edf4e9, #dceadd 68%, #cbdccf);
 }
 
-.profile-number {
-  position: absolute;
-  top: 22px;
-  left: 24px;
-  color: rgba(47, 115, 88, 0.45);
-  font-family: Georgia, serif;
-  font-size: 18px;
-  font-weight: 700;
-}
-
 .profile-roof {
   position: absolute;
   top: 92px;

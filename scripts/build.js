@@ -78,7 +78,6 @@ fs.writeFileSync(
 const houseTemplate = fs.readFileSync(path.join(hoaSource, "house-template.html"), "utf8");
 for (const owner of hoaOwners) {
   const fields = {
-    HOUSE_NUMBER: owner.houseNumber,
     NAME: owner.name,
     HOME_TYPE: owner.homeType,
     YEAR_BUILT: owner.yearBuilt,
