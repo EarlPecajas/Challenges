@@ -1,8 +1,11 @@
 :root {
   color-scheme: dark;
   font-family: "Manrope", "Segoe UI", sans-serif;
-  background: #080d16;
+  background: #10080b;
   color: #eef4fc;
+  --accent: #ff3158;
+  --accent-bright: #ff5875;
+  --accent-glow: rgba(255, 35, 78, 0.3);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -16,8 +19,8 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(12, 82, 122, 0.17), transparent 49%),
-    #080d16;
+    radial-gradient(ellipse at 50% 42%, rgba(126, 16, 40, 0.2), transparent 49%),
+    #10080b;
 }
 
 body::before {
@@ -27,8 +30,8 @@ body::before {
   content: "";
   inset: 0;
   opacity: 0.18;
-  background-image: linear-gradient(rgba(102, 160, 194, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(102, 160, 194, 0.07) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(210, 63, 91, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(210, 63, 91, 0.07) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, black, transparent 76%);
 }
@@ -46,10 +49,10 @@ body::before {
   width: min(100%, 590px);
   padding: 56px 58px 42px;
   text-align: center;
-  border: 1px solid rgba(123, 177, 209, 0.15);
+  border: 1px solid rgba(255, 91, 119, 0.17);
   border-radius: 18px;
-  background: linear-gradient(145deg, rgba(15, 25, 39, 0.94), rgba(9, 16, 27, 0.95));
-  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.32), 0 0 64px rgba(14, 110, 155, 0.08);
+  background: linear-gradient(145deg, rgba(35, 17, 24, 0.96), rgba(17, 10, 15, 0.97));
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.38), 0 0 64px rgba(205, 24, 62, 0.1);
   animation: arrive 700ms ease-out both;
 }
 
@@ -65,8 +68,8 @@ body::before {
 .signal-mark span {
   width: 3px;
   border-radius: 4px;
-  background: #36c7ee;
-  box-shadow: 0 0 12px rgba(54, 199, 238, 0.55);
+  background: var(--accent-bright);
+  box-shadow: 0 0 12px rgba(255, 49, 88, 0.65);
   animation: pulse 1.8s ease-in-out infinite;
 }
 
@@ -89,7 +92,7 @@ body::before {
 
 .eyebrow {
   margin: 0 0 13px;
-  color: #49c9eb;
+  color: var(--accent-bright);
 }
 
 h1 {
@@ -119,11 +122,11 @@ form {
   justify-content: center;
   gap: 18px;
   padding: 0 25px;
-  border: 1px solid rgba(91, 220, 247, 0.78);
+  border: 1px solid rgba(255, 101, 127, 0.85);
   border-radius: 7px;
-  background: linear-gradient(110deg, #0d8eba, #13a5c9);
-  box-shadow: 0 0 24px rgba(21, 179, 217, 0.19);
-  color: #f5fcff;
+  background: linear-gradient(110deg, #c9153c, #f02d52);
+  box-shadow: 0 0 24px rgba(255, 35, 78, 0.24);
+  color: #fff7f8;
   cursor: pointer;
   font: 700 12px "DM Mono", Consolas, monospace;
   letter-spacing: 0.12em;
@@ -133,12 +136,12 @@ form {
 
 .action-button:hover {
   transform: translateY(-2px);
-  background: linear-gradient(110deg, #0e9bc9, #18b9dd);
-  box-shadow: 0 0 32px rgba(21, 179, 217, 0.34);
+  background: linear-gradient(110deg, #e51c48, #ff4667);
+  box-shadow: 0 0 34px rgba(255, 35, 78, 0.42);
 }
 
 .action-button:focus-visible {
-  outline: 2px solid #b5f2ff;
+  outline: 2px solid #ffb5c2;
   outline-offset: 4px;
 }
 
@@ -153,7 +156,7 @@ form {
   justify-content: center;
   gap: 8px;
   margin: 34px 0 0;
-  color: #607487;
+  color: #9a717c;
   font-size: 9px;
   letter-spacing: 0.16em;
 }
@@ -162,8 +165,8 @@ form {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #39d6ac;
-  box-shadow: 0 0 10px rgba(57, 214, 172, 0.7);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
 }
 
 .decoy-card {
