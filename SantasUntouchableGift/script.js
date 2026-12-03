@@ -12,7 +12,6 @@ const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 const ESCAPE_DISTANCE = 205;
 const MOVE_COOLDOWN_MS = 420;
 
-let movementEnabled = desktopPointer.matches && !prefersReducedMotion;
 let giftOpened = false;
 let openingGift = false;
 let lastEscapeAt = -MOVE_COOLDOWN_MS;
@@ -42,11 +41,7 @@ function findGiftPosition(pointerX, pointerY) {
   const halfWidth = giftBounds.width / 2;
   const halfHeight = giftBounds.height / 2;
   const padding = 10;
-
-  let position = {
-    x: halfWidth + Math.random() * (stageBounds.width - giftBounds.width - padding * 2),
-    y: halfHeight + Math.random() * (stageBounds.height - giftBounds.height - padding * 2),
-  };
+  let position = { x: halfWidth, y: halfHeight };
 
   for (let attempt = 0; attempt < 18; attempt += 1) {
     position = {
@@ -67,7 +62,7 @@ function findGiftPosition(pointerX, pointerY) {
 }
 
 function moveGiftAwayFromPointer(event) {
-  if (!movementEnabled || giftOpened || !desktopPointer.matches) {
+  if (!desktopPointer.matches || prefersReducedMotion || giftOpened) {
     return;
   }
 
@@ -121,7 +116,11 @@ async function openGift() {
     return;
   }
 
-  if (movementEnabled) {
+  if (
+    desktopPointer.matches
+    && !prefersReducedMotion
+    && stage.hasAttribute("onpointermove")
+  ) {
     refuseOpeningWhileMoving();
     return;
   }
@@ -149,7 +148,6 @@ async function openGift() {
 
     revealedFlag = result.flag;
     giftOpened = true;
-    movementEnabled = false;
     gift.classList.add("is-open");
     gift.setAttribute("aria-label", "Santa's present is open");
     gift.setAttribute("aria-pressed", "true");
@@ -200,6 +198,5 @@ async function copyFlag() {
 }
 
 createSnowfall();
-stage.addEventListener("pointermove", moveGiftAwayFromPointer);
 gift.addEventListener("click", openGift);
 copyButton.addEventListener("click", copyFlag);

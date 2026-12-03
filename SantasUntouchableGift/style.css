@@ -14,10 +14,6 @@
   --muted: #c4cfce;
 }
 
-.gift.cannot-open {
-  animation: blocked-attempt 240ms ease-out;
-}
-
 .gift-status {
   position: relative;
   z-index: 2;
@@ -26,6 +22,10 @@
   color: #f0c77a;
   font: 12px "Trebuchet MS", Arial, sans-serif;
   text-align: center;
+}
+
+.gift.cannot-open {
+  animation: blocked-attempt 240ms ease-out;
 }
 
 * {
