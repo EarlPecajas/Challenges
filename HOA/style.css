@@ -496,14 +496,6 @@ p {
   box-shadow: 0 14px 27px rgba(40, 61, 43, 0.09);
 }
 
-.house-number {
-  margin-bottom: 15px;
-  color: var(--green);
-  font-size: 9px;
-  font-weight: 850;
-  letter-spacing: 0.15em;
-}
-
 .homeowner-card h2 {
   margin: 0 0 6px;
   font-family: Georgia, "Times New Roman", serif;

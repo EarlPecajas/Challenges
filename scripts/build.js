@@ -59,7 +59,6 @@ function escapeHtml(value) {
 
 const homeownerCards = hoaOwners.map((owner) => `
         <a class="homeowner-card" href="House${owner.houseNumber}">
-          <span class="house-number">HOUSE ${owner.houseNumber}</span>
           <h2>${escapeHtml(owner.name)}</h2>
           <p>${escapeHtml(owner.homeType)}</p>
           <span class="card-arrow" aria-hidden="true">&rarr;</span>

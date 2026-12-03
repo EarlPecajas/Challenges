@@ -15,6 +15,10 @@ test("the public directory lists 29 homes and skips House23", () => {
   assert.equal(cards.length, 29);
   assert.match(homepage, /href="House30"/);
   assert.doesNotMatch(homepage, /href="House23"/);
+  assert.doesNotMatch(homepage, /class="house-number"/);
+
+  const aboutPage = fs.readFileSync(path.join(outputDirectory, "about.html"), "utf8");
+  assert.doesNotMatch(aboutPage, /neighborhood map covers homes numbered 1 through 30/i);
 });
 
 test("every house route exists and House23 contains the hidden flag", () => {
