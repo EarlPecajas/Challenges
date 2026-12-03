@@ -1,0 +1,234 @@
+[
+  {
+    "houseNumber": 1,
+    "name": "Mara Ellison",
+    "homeType": "Craftsman bungalow",
+    "yearBuilt": 1998,
+    "bio": "Mara is a lifelong gardener who keeps the front porch full of seasonal flowers.",
+    "favorite": "The little pocket park"
+  },
+  {
+    "houseNumber": 2,
+    "name": "Theo Whitaker",
+    "homeType": "Modern cottage",
+    "yearBuilt": 2004,
+    "bio": "Theo enjoys restoring old bicycles and waving to everyone on their morning walk.",
+    "favorite": "The weekend farmers' market"
+  },
+  {
+    "houseNumber": 3,
+    "name": "Priya Nair",
+    "homeType": "Brick townhouse",
+    "yearBuilt": 2001,
+    "bio": "Priya is a keen baker and often shares something sweet with the neighbors.",
+    "favorite": "The community garden"
+  },
+  {
+    "houseNumber": 4,
+    "name": "Caleb Rivers",
+    "homeType": "Ranch-style home",
+    "yearBuilt": 1996,
+    "bio": "Caleb likes weekend hikes and knows every quiet walking path in the area.",
+    "favorite": "The tree-lined walking trail"
+  },
+  {
+    "houseNumber": 5,
+    "name": "Nina Park",
+    "homeType": "Cape Cod",
+    "yearBuilt": 2007,
+    "bio": "Nina is a music teacher who fills her home with plants and piano melodies.",
+    "favorite": "The summer concert evenings"
+  },
+  {
+    "houseNumber": 6,
+    "name": "Hugo Bennett",
+    "homeType": "Contemporary duplex",
+    "yearBuilt": 2012,
+    "bio": "Hugo is a home cook who likes trying recipes from every place he visits.",
+    "favorite": "The shared picnic tables"
+  },
+  {
+    "houseNumber": 7,
+    "name": "Lena Castillo",
+    "homeType": "Victorian cottage",
+    "yearBuilt": 1994,
+    "bio": "Lena collects local history and helps welcome new residents to the block.",
+    "favorite": "The neighborhood noticeboard"
+  },
+  {
+    "houseNumber": 8,
+    "name": "Owen Fletcher",
+    "homeType": "Split-level home",
+    "yearBuilt": 2003,
+    "bio": "Owen spends his free time woodworking and fixing things for friends.",
+    "favorite": "The tool-sharing shed"
+  },
+  {
+    "houseNumber": 9,
+    "name": "Amira Solis",
+    "homeType": "Mediterranean-style home",
+    "yearBuilt": 2010,
+    "bio": "Amira loves painting and brings color to the block with her cheerful porch.",
+    "favorite": "The mural near the entrance"
+  },
+  {
+    "houseNumber": 10,
+    "name": "Miles Chen",
+    "homeType": "Mid-century modern",
+    "yearBuilt": 1999,
+    "bio": "Miles is an amateur astronomer who enjoys clear nights and quiet skies.",
+    "favorite": "The open lawn on starry nights"
+  },
+  {
+    "houseNumber": 11,
+    "name": "Ruby Sinclair",
+    "homeType": "Garden townhouse",
+    "yearBuilt": 2015,
+    "bio": "Ruby grows herbs in window boxes and is always happy to share a clipping.",
+    "favorite": "The community garden"
+  },
+  {
+    "houseNumber": 12,
+    "name": "Elias Morgan",
+    "homeType": "Traditional two-storey home",
+    "yearBuilt": 2006,
+    "bio": "Elias enjoys photography and is the unofficial photographer at block parties.",
+    "favorite": "The autumn neighborhood walk"
+  },
+  {
+    "houseNumber": 13,
+    "name": "Tessa Monroe",
+    "homeType": "A-frame house",
+    "yearBuilt": 1997,
+    "bio": "Tessa spends her weekends reading on the porch or tending to her roses.",
+    "favorite": "The quiet evenings on the front steps"
+  },
+  {
+    "houseNumber": 14,
+    "name": "Jasper Cole",
+    "homeType": "Colonial revival",
+    "yearBuilt": 2002,
+    "bio": "Jasper is a board-game enthusiast who hosts a friendly game night each month.",
+    "favorite": "The clubhouse"
+  },
+  {
+    "houseNumber": 15,
+    "name": "Sofia Laurent",
+    "homeType": "French country cottage",
+    "yearBuilt": 2011,
+    "bio": "Sofia enjoys pottery and keeps a small collection of handmade planters outside.",
+    "favorite": "The craft fair"
+  },
+  {
+    "houseNumber": 16,
+    "name": "Arlo James",
+    "homeType": "Prairie-style home",
+    "yearBuilt": 2000,
+    "bio": "Arlo likes long walks with his dog and remembers every neighborhood pet's name.",
+    "favorite": "The dog-friendly greenway"
+  },
+  {
+    "houseNumber": 17,
+    "name": "Mei Harper",
+    "homeType": "Urban farmhouse",
+    "yearBuilt": 2017,
+    "bio": "Mei is a keen cyclist and helps organize the annual neighborhood ride.",
+    "favorite": "The bike paths"
+  },
+  {
+    "houseNumber": 18,
+    "name": "Dorian Hayes",
+    "homeType": "Classic bungalow",
+    "yearBuilt": 1995,
+    "bio": "Dorian restores vintage radios and likes a good conversation over coffee.",
+    "favorite": "The corner cafe"
+  },
+  {
+    "houseNumber": 19,
+    "name": "Ivy Gallagher",
+    "homeType": "Shingle-style home",
+    "yearBuilt": 2008,
+    "bio": "Ivy grows native plants and helps keep the neighborhood pollinator-friendly.",
+    "favorite": "The butterfly garden"
+  },
+  {
+    "houseNumber": 20,
+    "name": "Rafael Ortiz",
+    "homeType": "Modern townhouse",
+    "yearBuilt": 2014,
+    "bio": "Rafael enjoys sketching buildings and sharing stories about their architecture.",
+    "favorite": "The walking tour"
+  },
+  {
+    "houseNumber": 21,
+    "name": "June Wilder",
+    "homeType": "Craftsman home",
+    "yearBuilt": 1993,
+    "bio": "June is a retired librarian with a little free library on her front path.",
+    "favorite": "The little free library"
+  },
+  {
+    "houseNumber": 22,
+    "name": "Felix Dawson",
+    "homeType": "Contemporary cottage",
+    "yearBuilt": 2016,
+    "bio": "Felix likes making playlists for neighborhood gatherings and summer picnics.",
+    "favorite": "The outdoor movie nights"
+  },
+  {
+    "houseNumber": 24,
+    "name": "Celeste Rowan",
+    "homeType": "Spanish revival",
+    "yearBuilt": 2005,
+    "bio": "Celeste enjoys tending citrus trees and sharing the harvest with her neighbors.",
+    "favorite": "The sunny community courtyard"
+  },
+  {
+    "houseNumber": 25,
+    "name": "Noah Kim",
+    "homeType": "Modern farmhouse",
+    "yearBuilt": 2018,
+    "bio": "Noah is an enthusiastic cook who loves introducing friends to new dishes.",
+    "favorite": "The monthly potluck"
+  },
+  {
+    "houseNumber": 26,
+    "name": "Asha Bennett",
+    "homeType": "Dutch colonial",
+    "yearBuilt": 2009,
+    "bio": "Asha practices yoga outdoors and helps look after the shared flower beds.",
+    "favorite": "The quiet garden path"
+  },
+  {
+    "houseNumber": 27,
+    "name": "Graham Ellis",
+    "homeType": "New England saltbox",
+    "yearBuilt": 1992,
+    "bio": "Graham is a woodworker who makes birdhouses for the neighborhood trees.",
+    "favorite": "The birdsong in spring"
+  },
+  {
+    "houseNumber": 28,
+    "name": "Zara Mitchell",
+    "homeType": "Contemporary townhouse",
+    "yearBuilt": 2020,
+    "bio": "Zara loves running and is often the first person out on the morning trail.",
+    "favorite": "The sunrise loop"
+  },
+  {
+    "houseNumber": 29,
+    "name": "Bennett Shaw",
+    "homeType": "Cottage-style home",
+    "yearBuilt": 2000,
+    "bio": "Bennett enjoys gardening, old movies, and hosting friends on the patio.",
+    "favorite": "The neighborhood garden tour"
+  },
+  {
+    "houseNumber": 30,
+    "name": "Elodie Grant",
+    "homeType": "Modern ranch home",
+    "yearBuilt": 2013,
+    "bio": "Elodie paints landscapes and finds inspiration in the changing seasons.",
+    "favorite": "The walking trail in fall"
+  }
+]

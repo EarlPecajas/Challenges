@@ -4,6 +4,21 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/HOA",
+      "destination": "/HOA/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/HOA",
+      "destination": "/HOA/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/HOA/",
+      "destination": "/HOA/",
+      "permanent": true
+    },
+    {
       "source": "/SantasUntouchableGift",
       "destination": "/SantasUntouchableGift/",
       "permanent": true
@@ -20,6 +35,22 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/HOA/",
+      "destination": "/HOA/index.html"
+    },
+    {
+      "source": "/HOA/homeowners",
+      "destination": "/HOA/homeowners.html"
+    },
+    {
+      "source": "/HOA/about",
+      "destination": "/HOA/about.html"
+    },
+    {
+      "source": "/HOA/House:house",
+      "destination": "/HOA/House:house.html"
+    },
     {
       "source": "/",
       "destination": "/TheLostSignal/index.html"

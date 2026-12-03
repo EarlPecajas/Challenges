@@ -4,6 +4,7 @@ Each challenge has its own folder at the repository root:
 
 - `TheLostSignal/`
 - `SantasUntouchableGift/`
+- `HOA/`
 
 Vercel builds static files from both challenge folders into `dist/`. Shared deployment configuration and the serverless adapter remain at the repository root.
 
@@ -36,11 +37,12 @@ Open `http://localhost:3000/TheLostSignal`.
 
 ## Vercel
 
-Keep the Vercel project Root Directory at the repository root. `vercel.json` runs `npm run build`, publishes `dist/`, and routes both challenge prefixes. Configure `LOST_SIGNAL_FLAG`, `LOST_SIGNAL_PATH`, and `SANTAS_UNTOUCHABLE_GIFT_FLAG` in Vercel as sensitive environment variables; never commit them. Set `SANTAS_UNTOUCHABLE_GIFT_FLAG` to the Christmas challenge flag in the Vercel project settings.
+Keep the Vercel project Root Directory at the repository root. `vercel.json` runs `npm run build`, publishes `dist/`, and routes each challenge. Configure `LOST_SIGNAL_FLAG`, `LOST_SIGNAL_PATH`, and `SANTAS_UNTOUCHABLE_GIFT_FLAG` in Vercel as sensitive environment variables; never commit them. Set `SANTAS_UNTOUCHABLE_GIFT_FLAG` to the Christmas challenge flag in the Vercel project settings.
 
 Production URLs:
 
 - `/TheLostSignal/`
 - `/SantasUntouchableGift/`
+- `/HOA/`
 
 The earlier `/challenges/...` URLs remain available as aliases.

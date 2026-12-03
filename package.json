@@ -5,7 +5,7 @@
   "description": "Pwngenius CTF challenges and Vercel deployment",
   "scripts": {
     "build": "node scripts/build.js",
-    "test": "node --test TheLostSignal/test/server.test.js SantasUntouchableGift/test/api.test.js"
+    "test": "npm run build && node --test TheLostSignal/test/server.test.js SantasUntouchableGift/test/api.test.js HOA/test/build.test.js"
   },
   "engines": {
     "node": ">=18"
