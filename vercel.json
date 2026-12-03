@@ -2,6 +2,23 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/SantasUntouchableGift",
+      "destination": "/SantasUntouchableGift/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/SantasUntouchableGift",
+      "destination": "/SantasUntouchableGift/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/SantasUntouchableGift/",
+      "destination": "/SantasUntouchableGift/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/",
@@ -52,19 +69,7 @@
       "destination": "/TheLostSignal/not-here.html"
     },
     {
-      "source": "/SantasUntouchableGift",
-      "destination": "/SantasUntouchableGift/index.html"
-    },
-    {
       "source": "/SantasUntouchableGift/",
-      "destination": "/SantasUntouchableGift/index.html"
-    },
-    {
-      "source": "/challenges/SantasUntouchableGift",
-      "destination": "/SantasUntouchableGift/index.html"
-    },
-    {
-      "source": "/challenges/SantasUntouchableGift/",
       "destination": "/SantasUntouchableGift/index.html"
     },
     {
