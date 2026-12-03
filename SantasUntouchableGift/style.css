@@ -14,8 +14,34 @@
   --muted: #c4cfce;
 }
 
+.gift.cannot-open {
+  animation: blocked-attempt 240ms ease-out;
+}
+
+.gift-status {
+  position: relative;
+  z-index: 2;
+  min-height: 16px;
+  margin: 4px 0 0;
+  color: #f0c77a;
+  font: 12px "Trebuchet MS", Arial, sans-serif;
+  text-align: center;
+}
+
 * {
   box-sizing: border-box;
+}
+
+@keyframes blocked-attempt {
+  0%, 100% {
+    translate: 0;
+  }
+  30% {
+    translate: -5px 0;
+  }
+  70% {
+    translate: 5px 0;
+  }
 }
 
 html {
@@ -340,8 +366,8 @@ h1 span {
   z-index: 4;
   top: 51%;
   left: 50%;
-  width: 168px;
-  height: 166px;
+  width: 112px;
+  height: 116px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -364,9 +390,9 @@ h1 span {
 .gift-box {
   position: absolute;
   right: 15px;
-  bottom: 11px;
+  bottom: 8px;
   left: 15px;
-  height: 96px;
+  height: 68px;
   overflow: hidden;
   border: 1px solid rgba(255, 213, 152, 0.46);
   border-radius: 5px 5px 9px 9px;
@@ -383,7 +409,7 @@ h1 span {
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 28px;
+  width: 22px;
   border-right: 1px solid rgba(255, 238, 194, 0.47);
   border-left: 1px solid rgba(255, 238, 194, 0.47);
   background: linear-gradient(90deg, #eac36c, #ffe5a0 50%, #d9a64a);
@@ -404,10 +430,10 @@ h1 span {
 .gift-lid {
   position: absolute;
   z-index: 2;
-  top: 41px;
-  right: 8px;
-  left: 8px;
-  height: 34px;
+  top: 30px;
+  right: 7px;
+  left: 7px;
+  height: 26px;
   border: 1px solid rgba(255, 231, 183, 0.65);
   border-radius: 6px;
   background: linear-gradient(180deg, #edc46f, #d99d45);
@@ -421,7 +447,7 @@ h1 span {
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 25px;
+  width: 20px;
   border-right: 1px solid rgba(255, 255, 255, 0.58);
   border-left: 1px solid rgba(255, 255, 255, 0.58);
   background: linear-gradient(90deg, #f0d48d, #fff0b8 50%, #dcaf58);
@@ -431,10 +457,10 @@ h1 span {
 .gift-bow {
   position: absolute;
   z-index: 3;
-  top: 17px;
+  top: 7px;
   left: 50%;
-  width: 75px;
-  height: 40px;
+  width: 64px;
+  height: 34px;
   transform: translateX(-50%);
   transition: transform 450ms ease;
 }
@@ -442,9 +468,9 @@ h1 span {
 .gift-bow i,
 .gift-bow b {
   position: absolute;
-  top: 6px;
-  width: 37px;
-  height: 24px;
+  top: 5px;
+  width: 31px;
+  height: 19px;
   border: 2px solid #f4d281;
   background: linear-gradient(145deg, #ffe9a8, #d9a64a);
   box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.36);
@@ -464,10 +490,10 @@ h1 span {
 
 .gift-bow::after {
   position: absolute;
-  top: 17px;
-  left: 32px;
-  width: 12px;
-  height: 12px;
+  top: 13px;
+  left: 27px;
+  width: 11px;
+  height: 11px;
   border: 2px solid #f3d88e;
   border-radius: 50%;
   background: #d7a348;
@@ -477,10 +503,10 @@ h1 span {
 .gift-shadow {
   position: absolute;
   z-index: -1;
-  right: 13px;
+  right: 10px;
   bottom: 2px;
-  left: 13px;
-  height: 17px;
+  left: 10px;
+  height: 12px;
   border-radius: 50%;
   background: rgba(2, 12, 20, 0.35);
   filter: blur(7px);
@@ -488,11 +514,11 @@ h1 span {
 }
 
 .gift.is-open .gift-lid {
-  transform: translate(-27px, -67px) rotate(-35deg);
+  transform: translate(-20px, -47px) rotate(-35deg);
 }
 
 .gift.is-open .gift-bow {
-  transform: translate(-50%, -32px) rotate(-18deg);
+  transform: translate(-50%, -24px) rotate(-18deg);
 }
 
 .gift.is-open .gift-box {
@@ -781,8 +807,8 @@ h1 span {
   }
 
   .gift {
-    width: 154px;
-    height: 156px;
+    width: 104px;
+    height: 108px;
   }
 
   .sparkle-one {

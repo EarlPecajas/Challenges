@@ -1,21 +1,22 @@
-const FLAG = "pwngenius{th3_5p1r1t_0f_Chr1stm4s_m0v3s}";
-
 const stage = document.querySelector("#gift-stage");
 const gift = document.querySelector("#gift");
 const reveal = document.querySelector("#reveal");
 const flagValue = document.querySelector("#flag-value");
+const giftStatus = document.querySelector("#gift-status");
 const copyButton = document.querySelector("#copy-flag");
 const copyStatus = document.querySelector("#copy-status");
 const snowfall = document.querySelector("#snowfall");
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-const ESCAPE_DISTANCE = 145;
+const ESCAPE_DISTANCE = 205;
 const MOVE_COOLDOWN_MS = 420;
 
-let movementEnabled = true;
+let movementEnabled = desktopPointer.matches && !prefersReducedMotion;
 let giftOpened = false;
+let openingGift = false;
 let lastEscapeAt = -MOVE_COOLDOWN_MS;
+let revealedFlag = "";
 
 function createSnowfall() {
   const flakeCount = prefersReducedMotion ? 12 : 38;
@@ -86,6 +87,13 @@ function moveGiftAwayFromPointer(event) {
   lastEscapeAt = now;
 }
 
+function refuseOpeningWhileMoving() {
+  gift.classList.remove("cannot-open");
+  void gift.offsetWidth;
+  gift.classList.add("cannot-open");
+  window.setTimeout(() => gift.classList.remove("cannot-open"), 260);
+}
+
 function celebrate() {
   if (prefersReducedMotion) {
     return;
@@ -108,29 +116,70 @@ function celebrate() {
   }
 }
 
-function openGift() {
-  if (giftOpened) {
+async function openGift() {
+  if (giftOpened || openingGift) {
     return;
   }
 
-  giftOpened = true;
-  movementEnabled = false;
-  gift.classList.add("is-open");
-  gift.setAttribute("aria-label", "Santa's present is open");
-  gift.setAttribute("aria-pressed", "true");
-  flagValue.textContent = FLAG;
-  reveal.hidden = false;
-  celebrate();
-  reveal.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest" });
+  if (movementEnabled) {
+    refuseOpeningWhileMoving();
+    return;
+  }
+
+  openingGift = true;
+  gift.disabled = true;
+  giftStatus.textContent = "";
+
+  try {
+    const response = await fetch("../api/santas-flag", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error(`Gift request failed with status ${response.status}.`);
+    }
+
+    const result = await response.json();
+    if (typeof result.flag !== "string" || !result.flag) {
+      throw new Error("Gift response did not contain a flag.");
+    }
+
+    revealedFlag = result.flag;
+    giftOpened = true;
+    movementEnabled = false;
+    gift.classList.add("is-open");
+    gift.setAttribute("aria-label", "Santa's present is open");
+    gift.setAttribute("aria-pressed", "true");
+    flagValue.textContent = revealedFlag;
+    reveal.hidden = false;
+    celebrate();
+    reveal.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "nearest",
+    });
+  } catch (error) {
+    giftStatus.textContent = "Santa's workshop is having trouble. Please try again.";
+    console.error("Could not retrieve Santa's gift:", error);
+  } finally {
+    openingGift = false;
+    gift.disabled = giftOpened;
+  }
 }
 
 async function copyFlag() {
+  if (!revealedFlag) {
+    return;
+  }
+
   try {
-    await navigator.clipboard.writeText(FLAG);
+    await navigator.clipboard.writeText(revealedFlag);
     copyStatus.textContent = "Copied! Merry Christmas!";
   } catch (error) {
     const temporaryInput = document.createElement("textarea");
-    temporaryInput.value = FLAG;
+    temporaryInput.value = revealedFlag;
     temporaryInput.setAttribute("readonly", "");
     temporaryInput.style.position = "fixed";
     temporaryInput.style.opacity = "0";
