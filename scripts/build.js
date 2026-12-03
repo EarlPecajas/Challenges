@@ -23,6 +23,8 @@ const challengeFiles = {
 };
 
 fs.rmSync(output, { recursive: true, force: true });
+fs.mkdirSync(output, { recursive: true });
+fs.copyFileSync(path.join(root, "index.html"), path.join(output, "index.html"));
 
 for (const [challenge, files] of Object.entries(challengeFiles)) {
   const sourceDirectory = path.join(root, challenge);
