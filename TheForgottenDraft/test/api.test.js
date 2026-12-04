@@ -4,6 +4,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const listHandler = require("../../api/forgotten-draft/notes");
 const noteHandler = require("../../api/forgotten-draft/notes/[noteId]");
+const { TARGET_NOTE_ID } = require("../server/notes");
 
 function invoke(handler, method, noteId) {
   const response = {
@@ -41,7 +42,7 @@ test("the notes API lists the current workspace without returning private drafts
   assert.ok(result.notes.some((note) => note.title === "Interview Debrief"));
   assert.ok(result.notes.some((note) => note.title === "Customer Feedback Synthesis"));
   assert.equal(result.notes.some((note) => note.title === "Untitled Draft"), false);
-  assert.doesNotMatch(response.body, /draft_6e2b91af|pwngenius\s*\{/i);
+  assert.doesNotMatch(response.body, /draft_[a-f0-9]{8}|pwngenius\s*\{/i);
 });
 
 test("a note identifier retrieves another user's private note and injects its flag server-side", () => {
@@ -50,7 +51,7 @@ test("a note identifier retrieves another user's private note and injects its fl
   process.env.FORGOTTEN_DRAFT_FLAG = testFlag;
 
   try {
-    const response = invoke(noteHandler, "GET", "draft_6e2b91af");
+    const response = invoke(noteHandler, "GET", TARGET_NOTE_ID);
     const result = json(response);
 
     assert.equal(response.statusCode, 200);
@@ -83,14 +84,14 @@ test("unsupported methods are rejected and missing flag configuration stays serv
   assert.equal(listMethod.statusCode, 405);
   assert.equal(listMethod.headers.Allow, "GET");
 
-  const noteMethod = invoke(noteHandler, "POST", "draft_6e2b91af");
+  const noteMethod = invoke(noteHandler, "POST", TARGET_NOTE_ID);
   assert.equal(noteMethod.statusCode, 405);
   assert.equal(noteMethod.headers.Allow, "GET");
 
   const previousFlag = process.env.FORGOTTEN_DRAFT_FLAG;
   delete process.env.FORGOTTEN_DRAFT_FLAG;
   try {
-    const response = invoke(noteHandler, "GET", "draft_6e2b91af");
+    const response = invoke(noteHandler, "GET", TARGET_NOTE_ID);
     assert.equal(response.statusCode, 503);
     assert.equal(json(response).error, "This note is temporarily unavailable.");
     assert.doesNotMatch(response.body, /pwngenius\s*\{/i);
@@ -107,7 +108,8 @@ test("the static build excludes the target identifier, flag, and server-side not
 
   for (const filename of assets) {
     const contents = fs.readFileSync(path.join(output, filename), "utf8");
-    assert.doesNotMatch(contents, /draft_6e2b91af|pwngenius\s*\{|FORGOTTEN_DRAFT_FLAG/i);
+    assert.doesNotMatch(contents, /(?:note|draft)_[a-f0-9]{8}|pwngenius\s*\{|FORGOTTEN_DRAFT_FLAG/i);
+    assert.doesNotMatch(contents, /flag-actions|copy-flag|URLSearchParams/i);
   }
 
   assert.equal(fs.existsSync(path.join(output, "server")), false);

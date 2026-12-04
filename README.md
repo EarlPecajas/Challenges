@@ -40,7 +40,7 @@ Open `http://localhost:3000/challenges/CookieMonster/`. The example flag above i
 
 Cookie Monster is an intentionally vulnerable, isolated CTF challenge: the backend trusts unsigned session data so players can demonstrate cookie tampering. Configure only a dedicated challenge flag, never credentials or secrets used by other services.
 
-The Forgotten Draft is an intentionally vulnerable, isolated IDOR challenge. Its note API deliberately does not enforce note ownership; the challenge flag is added to the private draft server-side only when that note is requested. Configure `FORGOTTEN_DRAFT_FLAG` as a sensitive environment variable in Vercel under **Project Settings → Environment Variables**. Enable it for Production and Preview environments where the challenge should be available, then redeploy those environments after adding or changing the value.
+The Forgotten Draft needs `FORGOTTEN_DRAFT_FLAG` configured as a sensitive environment variable in Vercel under **Project Settings → Environment Variables**. Enable it for Production and Preview environments where the challenge should be available, then redeploy those environments after adding or changing the value.
 
 For local testing, add `FORGOTTEN_DRAFT_FLAG=pwngenius{th3_d4ft_w4s_n3v3r_m34nt_f0r_y0u}` to the ignored root `.env.local` file, or set it in PowerShell before starting Vercel's local development server:
 
@@ -50,8 +50,6 @@ npx vercel dev
 ```
 
 Open `http://localhost:3000/challenges/TheForgottenDraft/`. The example flag is for local testing only. Root `.env.local` is excluded by `.gitignore`; never commit it or the production flag. The Vercel project should keep its Root Directory at the repository root; the challenge is published at `/TheForgottenDraft/` and the requested `/challenges/TheForgottenDraft/` URL redirects there.
-
-To explore the intended IDOR locally, open a regular note, inspect its GET request under `/api/forgotten-draft/notes/` in the browser's Network tab, and follow the archival reference found in the roadmap note to request the related note. The API returns that private note without checking ownership.
 
 For the full Lost Signal backend flow, configure `LOST_SIGNAL_FLAG` and `LOST_SIGNAL_PATH`, then run:
 

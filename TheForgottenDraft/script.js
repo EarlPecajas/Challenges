@@ -19,7 +19,6 @@ const noteAccess = document.querySelector("#note-access");
 const saveStatus = document.querySelector("#save-status");
 const saveState = document.querySelector(".save-state");
 const saveButton = document.querySelector("#save-note");
-const flagActions = document.querySelector("#flag-actions");
 const searchInput = document.querySelector("#search");
 const toast = document.querySelector("#toast");
 
@@ -215,13 +214,7 @@ function renderEditor(note) {
   document.querySelector(".local-save-note").hidden = !editable;
   setSaveStatus("Saved");
 
-  const hasFlag = /pwngenius\{[^}\r\n]+\}/i.test(note.content || "");
-  flagActions.hidden = !hasFlag;
   renderNoteList();
-
-  if (hasFlag) {
-    showToast("Draft opened successfully.");
-  }
 }
 
 async function openNote(noteId) {
@@ -308,21 +301,6 @@ function saveCurrentNote(event) {
   showToast("Note saved.");
 }
 
-async function copyFlag() {
-  const match = noteContent.value.match(/pwngenius\{[^}\r\n]+\}/i);
-  if (!match) {
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(match[0]);
-    showToast("Flag copied to clipboard.");
-  } catch (error) {
-    showToast("Copy failed. Select the flag in the note to copy it.");
-    console.error("Could not copy the DraftSpace flag:", error);
-  }
-}
-
 async function loadNotes() {
   try {
     const localState = readLocalNotes();
@@ -336,10 +314,6 @@ async function loadNotes() {
     notes = result.notes;
     renderOverviewStats();
     renderNoteList();
-    const linkedNoteId = new URLSearchParams(window.location.search).get("note");
-    if (linkedNoteId) {
-      await openNote(linkedNoteId);
-    }
   } catch (error) {
     noteList.replaceChildren();
     noteCount.textContent = "Could not load notes";
@@ -366,6 +340,5 @@ searchInput.addEventListener("input", renderNoteList);
 noteForm.addEventListener("submit", saveCurrentNote);
 noteTitle.addEventListener("input", () => setSaveStatus("Unsaved changes", true));
 noteContent.addEventListener("input", () => setSaveStatus("Unsaved changes", true));
-document.querySelector("#copy-flag").addEventListener("click", copyFlag);
 
 loadNotes();
