@@ -1,5 +1,7 @@
 const noteList = document.querySelector("#note-list");
 const noteCount = document.querySelector("#note-count");
+const overviewNoteCount = document.querySelector("#overview-note-count");
+const overviewSharedCount = document.querySelector("#overview-shared-count");
 const listEmpty = document.querySelector("#list-empty");
 const listHeading = document.querySelector("#list-heading");
 const listDescription = document.querySelector("#list-description");
@@ -131,6 +133,7 @@ function renderNoteList() {
     item.className = `note-item${note.id === activeNoteId ? " selected" : ""}`;
     item.type = "button";
     item.dataset.noteId = note.id;
+    item.dataset.section = note.section;
     item.setAttribute("aria-label", `${note.title}, by ${note.author}`);
 
     const titleRow = document.createElement("span");
@@ -149,10 +152,22 @@ function renderNoteList() {
     const author = document.createElement("span");
     author.className = "note-item-author";
     author.textContent = note.author;
-    item.append(titleRow, summary, author);
+    const tag = document.createElement("span");
+    tag.className = `note-tag note-tag-${note.section}`;
+    tag.textContent = note.section === "shared" ? "Shared"
+      : note.section === "archived" ? "Archived" : "Personal";
+    const footer = document.createElement("span");
+    footer.className = "note-item-footer";
+    footer.append(author, tag);
+    item.append(titleRow, summary, footer);
     item.addEventListener("click", () => openNote(note.id));
     noteList.append(item);
   }
+}
+
+function renderOverviewStats() {
+  overviewNoteCount.textContent = String(notes.length + localDrafts.length);
+  overviewSharedCount.textContent = String(notes.filter((note) => note.section === "shared").length);
 }
 
 function updateView(view) {
@@ -253,6 +268,7 @@ function createNote() {
     editable: true,
   };
   localDrafts.unshift(note);
+  renderOverviewStats();
   updateView("notes");
   renderEditor(note);
   noteTitle.focus();
@@ -318,6 +334,7 @@ async function loadNotes() {
     }
 
     notes = result.notes;
+    renderOverviewStats();
     renderNoteList();
     const linkedNoteId = new URLSearchParams(window.location.search).get("note");
     if (linkedNoteId) {

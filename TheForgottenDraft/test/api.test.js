@@ -34,9 +34,12 @@ test("the notes API lists the current workspace without returning private drafts
   assert.equal(response.statusCode, 200);
   assert.equal(response.headers["Cache-Control"], "no-store");
   assert.equal(result.currentUser, "Alex Morgan");
+  assert.equal(result.notes.length, 9);
   assert.ok(result.notes.some((note) => note.title === "Meeting Notes"));
   assert.ok(result.notes.some((note) => note.title === "Project Roadmap"));
   assert.ok(result.notes.some((note) => note.title === "Research Ideas"));
+  assert.ok(result.notes.some((note) => note.title === "Interview Debrief"));
+  assert.ok(result.notes.some((note) => note.title === "Customer Feedback Synthesis"));
   assert.equal(result.notes.some((note) => note.title === "Untitled Draft"), false);
   assert.doesNotMatch(response.body, /draft_6e2b91af|pwngenius\s*\{/i);
 });
