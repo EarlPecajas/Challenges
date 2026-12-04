@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Northstar | Employee Access</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Northstar home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>northstar</span>
+      </a>
+      <span class="topbar-label">Employee access</span>
+      <span class="topbar-status"><span aria-hidden="true"></span> Systems operational</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">NORTHSTAR WORKSPACE <span aria-hidden="true">/</span> SECURE SIGN IN</p>
+        <h1 id="page-title">Good work starts<br>with a clear view.</h1>
+        <p class="intro-copy">Sign in to pick up where you left off and stay connected to your team.</p>
+        <div class="workspace-card">
+          <div class="workspace-icon" aria-hidden="true">↗</div>
+          <div>
+            <p class="workspace-label">Your workspace</p>
+            <p class="workspace-value">One place for the work that moves us forward.</p>
+          </div>
+        </div>
+        <div class="trust-note">
+          <span class="trust-icon" aria-hidden="true">✓</span>
+          <p>Protected access for Northstar employees</p>
+        </div>
+      </section>
+
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="card-heading">
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2 id="auth-title">Sign in to Northstar</h2>
+          <p>Use your company account to continue.</p>
+        </div>
+
+        <form id="login-form" novalidate>
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" maxlength="128" placeholder="Enter your username" required>
+
+          <div class="password-label">
+            <label for="password">Password</label>
+            <span>Company account</span>
+          </div>
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" placeholder="Enter your password" required>
+
+          <p class="form-message" id="form-message" role="alert" aria-live="polite"></p>
+          <button class="submit-button" id="submit-button" type="submit">
+            <span>Continue to workspace</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="card-footer">
+          <span aria-hidden="true">⌑</span>
+          <p>Having trouble signing in? Contact your IT team.</p>
+        </div>
+      </section>
+
+      <section class="dashboard-card" id="dashboard" hidden aria-live="polite"></section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2025 Northstar Group</span>
+      <span>Internal use only</span>
+    </footer>
+  </body>
+</html>

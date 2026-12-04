@@ -3,3 +3,4 @@
 !.env.example
 .vercel
 dist/
+node_modules/

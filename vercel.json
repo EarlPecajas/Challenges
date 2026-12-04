@@ -49,6 +49,21 @@
       "permanent": true
     },
     {
+      "source": "/TheWrongAccount",
+      "destination": "/TheWrongAccount/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/TheWrongAccount",
+      "destination": "/TheWrongAccount/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/TheWrongAccount/",
+      "destination": "/TheWrongAccount/",
+      "permanent": true
+    },
+    {
       "source": "/SantasUntouchableGift",
       "destination": "/SantasUntouchableGift/",
       "permanent": true
@@ -88,6 +103,10 @@
     {
       "source": "/TheForgottenDraft/",
       "destination": "/TheForgottenDraft/index.html"
+    },
+    {
+      "source": "/TheWrongAccount/",
+      "destination": "/TheWrongAccount/index.html"
     },
     {
       "source": "/",
