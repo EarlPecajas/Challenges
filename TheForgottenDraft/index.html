@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fb">
+    <meta name="description" content="A quiet, thoughtful place to keep your notes and drafts.">
+    <title>DraftSpace — Notes that find their place</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="./" aria-label="DraftSpace home">
+          <span class="brand-mark" aria-hidden="true">d</span>
+          <span class="brand-name">draftspace<span class="brand-period">.</span><small>YOUR THINKING, IN GOOD ORDER</small></span>
+        </a>
+
+        <button class="new-note-button" id="new-note" type="button">
+          <span aria-hidden="true">+</span> New note
+        </button>
+
+        <nav class="primary-nav" aria-label="Notes">
+          <button class="nav-link active" type="button" data-view="home" aria-pressed="true">
+            <span class="nav-icon" aria-hidden="true">⌂</span> Home
+          </button>
+          <button class="nav-link" type="button" data-view="notes" aria-pressed="false">
+            <span class="nav-icon" aria-hidden="true">▤</span> My Notes
+          </button>
+          <button class="nav-link" type="button" data-view="shared" aria-pressed="false">
+            <span class="nav-icon" aria-hidden="true">↗</span> Shared Notes
+          </button>
+          <button class="nav-link" type="button" data-view="archived" aria-pressed="false">
+            <span class="nav-icon" aria-hidden="true">◷</span> Archived
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="storage-card">
+          <span class="storage-dot" aria-hidden="true"></span>
+          <div><strong>All caught up</strong><small>Your workspace is in sync</small></div>
+        </div>
+        <button class="profile-button" type="button" aria-label="Signed in as Alex Morgan">
+          <span class="avatar">AM</span>
+          <span class="profile-copy"><strong>Alex Morgan</strong><small>Personal workspace</small></span>
+          <span class="profile-more" aria-hidden="true">···</span>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong id="view-heading">Home</strong></div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Search notes..." autocomplete="off" aria-label="Search notes">
+            <kbd>⌘ K</kbd>
+          </label>
+        </header>
+
+        <section class="workspace" aria-label="DraftSpace workspace">
+          <section class="notes-panel" aria-label="Notes list">
+            <div class="panel-heading">
+              <div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="list-heading">Good afternoon, Alex</h1></div>
+              <button class="icon-button mobile-new-note" id="mobile-new-note" type="button" aria-label="Create note">+</button>
+            </div>
+            <p class="panel-description" id="list-description">Pick up where you left off.</p>
+            <div class="notes-toolbar">
+              <span id="note-count" aria-live="polite">Loading your notes...</span>
+              <button class="sort-button" id="sort-button" type="button">Recently edited <span aria-hidden="true">⌄</span></button>
+            </div>
+            <div class="note-list" id="note-list" aria-live="polite">
+              <div class="loading-card"><span class="spinner" aria-hidden="true"></span> Loading your notes</div>
+            </div>
+            <div class="list-empty" id="list-empty" hidden>
+              <span aria-hidden="true">⌕</span>
+              <strong>No notes found</strong>
+              <p>Try another search or choose a different section.</p>
+            </div>
+          </section>
+
+          <section class="editor-panel" aria-label="Note editor">
+            <div class="editor-empty" id="editor-empty">
+              <div class="empty-illustration" aria-hidden="true"><span></span><i></i><i></i><i></i></div>
+              <h2>Your thoughts, right where you left them.</h2>
+              <p>Select a note to continue, or start with a fresh page.</p>
+              <button class="text-button" id="empty-new-note" type="button">Create a new note <span aria-hidden="true">→</span></button>
+            </div>
+            <article class="note-editor" id="note-editor" hidden>
+              <div class="editor-toolbar">
+                <div class="editor-location"><span aria-hidden="true">▤</span><span id="note-location">My Notes</span><span aria-hidden="true">/</span><span id="note-access">Private</span></div>
+                <div class="save-state"><span class="save-dot" aria-hidden="true"></span><span id="save-status">Saved</span></div>
+              </div>
+              <div class="note-meta">
+                <div class="author-avatar" id="author-avatar">AM</div>
+                <div><strong id="note-author">Alex Morgan</strong><span>Last edited <time id="note-modified"></time></span></div>
+                <button class="editor-menu" type="button" aria-label="More note options">···</button>
+              </div>
+              <form id="note-form">
+                <label class="visually-hidden" for="note-title">Note title</label>
+                <input class="note-title" id="note-title" name="title" type="text" placeholder="Untitled note" maxlength="120">
+                <label class="visually-hidden" for="note-content">Note content</label>
+                <textarea class="note-content" id="note-content" name="content" placeholder="Start writing..."></textarea>
+                <div class="flag-actions" id="flag-actions" hidden>
+                  <span class="flag-label"><span aria-hidden="true">✦</span> Draft recovered</span>
+                  <button class="copy-flag" id="copy-flag" type="button">Copy flag</button>
+                </div>
+                <footer class="note-actions">
+                  <span class="local-save-note">Your changes are saved in this browser</span>
+                  <button class="save-button" id="save-note" type="submit">Save note <span aria-hidden="true">↵</span></button>
+                </footer>
+              </form>
+            </article>
+          </section>
+        </section>
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      </main>
+    </div>
+  </body>
+</html>

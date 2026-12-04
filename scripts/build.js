@@ -25,6 +25,11 @@ const challengeFiles = {
     "style.css",
     "script.js",
   ],
+  "TheForgottenDraft": [
+    "index.html",
+    "style.css",
+    "script.js",
+  ],
 };
 
 fs.rmSync(output, { recursive: true, force: true });
