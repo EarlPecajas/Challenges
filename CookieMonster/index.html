@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#4a2d21">
+    <meta name="description" content="Join Cookie Monster's Cookie Club for fresh-baked treats and neighborhood rewards.">
+    <title>Cookie Monster's Cookie Club</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="crumbs" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Cookie Monster's Cookie Club home">
+        <span class="brand-mark" aria-hidden="true">CC</span>
+        <span>COOKIE CLUB<small>FRESH FROM OUR OVEN</small></span>
+      </a>
+      <div class="header-member" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="header-membership">Checking your club card…</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">BAKED WITH A LITTLE EXTRA JOY</p>
+          <h1>Big cookies.<br><span>Happy crumbs.</span></h1>
+          <p>Welcome to Cookie Monster's Cookie Club, where every day is a good day for something warm, sweet, and a little bit gooey.</p>
+          <a class="button button-dark" href="#club">Step into the club <span aria-hidden="true">↓</span></a>
+          <div class="fresh-note"><span aria-hidden="true">✦</span> Small batches, baked fresh every morning</div>
+        </div>
+        <div class="hero-cookie" aria-label="Illustration of a chocolate chip cookie">
+          <div class="cookie-sun"></div>
+          <div class="cookie-art"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="cookie-spark spark-one" aria-hidden="true">✦</span>
+          <span class="cookie-spark spark-two" aria-hidden="true">✧</span>
+          <span class="cookie-caption">A little bite of<br>happiness</span>
+        </div>
+      </section>
+
+      <section class="menu-section" aria-labelledby="menu-title">
+        <div class="section-heading">
+          <p class="eyebrow">TODAY'S LITTLE WONDERS</p>
+          <h2 id="menu-title">Straight from the oven</h2>
+        </div>
+        <div class="cookie-grid">
+          <article class="cookie-card">
+            <div class="cookie-thumb thumb-chocolate" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div><h3>Choco-Chip Classic</h3><p>Brown butter, melty chocolate, pinch of sea salt.</p></div>
+            <strong>$3.50</strong>
+          </article>
+          <article class="cookie-card">
+            <div class="cookie-thumb thumb-caramel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div><h3>Caramel Cloud</h3><p>Soft vanilla cookie with a caramel ribbon.</p></div>
+            <strong>$4.00</strong>
+          </article>
+          <article class="cookie-card">
+            <div class="cookie-thumb thumb-oat" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div><h3>Oatmeal Daydream</h3><p>Toasty oats, cinnamon, and little raisin bursts.</p></div>
+            <strong>$3.75</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="club-section" id="club" aria-labelledby="club-title">
+        <div class="club-card">
+          <div class="club-copy">
+            <p class="eyebrow">YOUR COOKIE CLUB CARD</p>
+            <h2 id="club-title">A treat for every kind of cookie fan.</h2>
+            <p>Your club card is ready. Collect a daily cookie pick and peek at the rewards waiting for members.</p>
+            <div class="membership-status">
+              <span class="status-label">CURRENT MEMBERSHIP</span>
+              <strong id="membership-status" aria-live="polite">Checking…</strong>
+            </div>
+            <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+          </div>
+          <div class="rewards">
+            <div class="reward-heading"><span aria-hidden="true">✦</span><h3>Your member treats</h3></div>
+            <ul>
+              <li><span>01</span> One freshly baked cookie</li>
+              <li><span>02</span> A birthday cookie surprise</li>
+              <li><span>03</span> First taste of seasonal batches</li>
+            </ul>
+            <div class="vault-teaser">
+              <div>
+                <span class="lock-icon" aria-hidden="true">✧</span>
+                <strong>Monster's VIP Cookie Vault</strong>
+                <small>Special batch members only</small>
+              </div>
+              <button class="button button-caramel" id="vault-button" type="button" disabled>Enter VIP Cookie Vault <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+        <p class="bakery-note"><span aria-hidden="true">BAKER'S NOTE</span> Some recipes travel with your club card. Our bakers check the mix before opening special orders.</p>
+      </section>
+
+      <section class="vault-result" id="vault-result" aria-live="polite" hidden>
+        <div class="vault-success">
+          <div class="success-cookie" aria-hidden="true">✦</div>
+          <p class="eyebrow">YOU MADE THE SPECIAL BATCH</p>
+          <h2 id="vault-title">Welcome to the Monster's VIP Cookie Vault!</h2>
+          <p>You've found the extra-good stuff. Pick a reward for your next visit:</p>
+          <div class="exclusive-rewards" id="exclusive-rewards"></div>
+          <button class="button button-dark" id="flag-button" type="button">Reveal the challenge flag</button>
+          <div class="flag-panel" id="flag-panel" hidden>
+            <code id="flag-value"></code>
+            <button class="button button-copy" id="copy-button" type="button">Copy flag</button>
+            <p id="copy-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>COOKIE CLUB <span aria-hidden="true">·</span> GOOD THINGS, FRESH DAILY</span>
+      <span>Made with butter, sugar, and a little imagination.</span>
+    </footer>
+  </body>
+</html>

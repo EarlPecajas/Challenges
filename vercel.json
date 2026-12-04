@@ -19,6 +19,21 @@
       "permanent": true
     },
     {
+      "source": "/CookieMonster",
+      "destination": "/CookieMonster/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/CookieMonster",
+      "destination": "/CookieMonster/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/CookieMonster/",
+      "destination": "/CookieMonster/",
+      "permanent": true
+    },
+    {
       "source": "/SantasUntouchableGift",
       "destination": "/SantasUntouchableGift/",
       "permanent": true
@@ -50,6 +65,10 @@
     {
       "source": "/HOA/House:house",
       "destination": "/HOA/House:house.html"
+    },
+    {
+      "source": "/CookieMonster/",
+      "destination": "/CookieMonster/index.html"
     },
     {
       "source": "/",

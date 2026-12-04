@@ -20,6 +20,11 @@ const challengeFiles = {
     "about.html",
     "style.css",
   ],
+  "CookieMonster": [
+    "index.html",
+    "style.css",
+    "script.js",
+  ],
 };
 
 fs.rmSync(output, { recursive: true, force: true });
