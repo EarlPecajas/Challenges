@@ -50,17 +50,42 @@
     },
     {
       "source": "/TheWrongAccount",
-      "destination": "/TheWrongAccount/",
+      "destination": "/NorthStar/",
+      "permanent": true
+    },
+    {
+      "source": "/TheWrongAccount/",
+      "destination": "/NorthStar/",
+      "permanent": true
+    },
+    {
+      "source": "/TheWrongAccount/employees.html",
+      "destination": "/NorthStar/employees.html",
       "permanent": true
     },
     {
       "source": "/challenges/TheWrongAccount",
-      "destination": "/TheWrongAccount/",
+      "destination": "/NorthStar/",
       "permanent": true
     },
     {
       "source": "/challenges/TheWrongAccount/",
-      "destination": "/TheWrongAccount/",
+      "destination": "/NorthStar/",
+      "permanent": true
+    },
+    {
+      "source": "/NorthStar",
+      "destination": "/NorthStar/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/NorthStar",
+      "destination": "/NorthStar/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/NorthStar/",
+      "destination": "/NorthStar/",
       "permanent": true
     },
     {
@@ -105,8 +130,8 @@
       "destination": "/TheForgottenDraft/index.html"
     },
     {
-      "source": "/TheWrongAccount/",
-      "destination": "/TheWrongAccount/index.html"
+      "source": "/NorthStar/",
+      "destination": "/NorthStar/index.html"
     },
     {
       "source": "/",

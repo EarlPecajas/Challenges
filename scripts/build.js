@@ -30,8 +30,9 @@ const challengeFiles = {
     "style.css",
     "script.js",
   ],
-  "TheWrongAccount": [
+  "NorthStar": [
     "index.html",
+    "employees.html",
     "style.css",
     "script.js",
   ],

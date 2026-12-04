@@ -102,6 +102,7 @@ test("the target injection returns the configured flag for case-insensitive user
 
       assert.equal(response.statusCode, 200);
       assert.equal(result.account.username, "johnhackerdoe");
+      assert.equal(result.account.name, "Darren Watkins Jr.");
       assert.equal(result.flag, "pwngenius{wrong_account_test_only}");
     }
   });
@@ -123,12 +124,19 @@ test("the flag is available only for target-account authentication and missing c
   });
 });
 
-test("the static build does not expose the target username or flag configuration", () => {
-  const output = path.resolve(__dirname, "..", "..", "dist", "TheWrongAccount");
-  for (const filename of ["index.html", "style.css", "script.js"]) {
+test("the static build includes the interactive directory without exposing the target username", () => {
+  const output = path.resolve(__dirname, "..", "..", "dist", "NorthStar");
+  for (const filename of ["index.html", "employees.html", "style.css", "script.js"]) {
     const content = fs.readFileSync(path.join(output, filename), "utf8");
     assert.doesNotMatch(content, /johnhackerdoe|WRONG_ACCOUNT_FLAG|pwngenius\s*\{/i);
   }
+
+  const directory = fs.readFileSync(path.join(output, "employees.html"), "utf8");
+  assert.match(directory, /The Friend I Couldn't Find/);
+  assert.match(directory, /Maybe Darren knows the correct username/);
+
+  const script = fs.readFileSync(path.join(output, "script.js"), "utf8");
+  assert.match(script, /employee directory may know the correct username/);
 });
 
 test("Vercel routes the challenge page and leaves its login endpoint under the API", () => {
@@ -137,6 +145,9 @@ test("Vercel routes the challenge page and leaves its login endpoint under the A
     "utf8",
   ));
 
-  assert.ok(vercel.redirects.some((route) => route.source === "/challenges/TheWrongAccount/"));
-  assert.ok(vercel.rewrites.some((route) => route.source === "/TheWrongAccount/"));
+  assert.ok(vercel.redirects.some((route) => route.source === "/challenges/NorthStar/"));
+  assert.ok(vercel.redirects.some((route) => (
+    route.source === "/TheWrongAccount/" && route.destination === "/NorthStar/"
+  )));
+  assert.ok(vercel.rewrites.some((route) => route.source === "/NorthStar/"));
 });

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e9">
+    <title>Northstar | Employee Directory</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Northstar home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>northstar</span>
+      </a>
+      <nav class="site-nav" aria-label="Workspace navigation">
+        <a href="./">Sign in</a>
+        <a class="active" href="employees.html" aria-current="page">Employee directory</a>
+      </nav>
+      <span class="topbar-status"><span aria-hidden="true"></span> Systems operational</span>
+    </header>
+
+    <main class="directory-shell">
+      <section class="directory-heading" aria-labelledby="directory-title">
+        <p class="eyebrow">NORTHSTAR WORKSPACE <span aria-hidden="true">/</span> PEOPLE</p>
+        <div class="directory-title-row">
+          <div>
+            <h1 id="directory-title">People make the place.</h1>
+            <p class="directory-intro">Meet a few colleagues, browse their notes, and find the right person to ask.</p>
+          </div>
+          <a class="back-link" href="./"><span aria-hidden="true">←</span> Back to sign in</a>
+        </div>
+      </section>
+
+      <section class="directory-tools" aria-label="Find an employee">
+        <label for="employee-search">Search people and notes</label>
+        <div class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="employee-search" type="search" placeholder="Try a name, team, or phrase">
+        </div>
+        <p id="employee-count" class="employee-count" aria-live="polite">4 colleagues</p>
+      </section>
+
+      <section class="employee-grid" id="employee-directory" aria-label="Employee directory">
+        <article class="employee-card" data-search="morgan lee it operations technology admin access account portal">
+          <div class="employee-card-top">
+            <span class="employee-avatar avatar-green" aria-hidden="true">ML</span>
+            <span class="employee-team">TECHNOLOGY</span>
+          </div>
+          <h2>Morgan Lee</h2>
+          <p class="employee-title">IT Operations Lead</p>
+          <details class="employee-note">
+            <summary>Read Morgan's note <span aria-hidden="true">+</span></summary>
+            <p>“If you need access, leave a clear request in the portal. It helps us route it to the right team.”</p>
+          </details>
+        </article>
+
+        <article class="employee-card" data-search="rachel kim people partner people ops osint friend couldn't find john username account">
+          <div class="employee-card-top">
+            <span class="employee-avatar avatar-rust" aria-hidden="true">RK</span>
+            <span class="employee-team">PEOPLE</span>
+          </div>
+          <h2>Rachel Kim</h2>
+          <p class="employee-title">People Partner</p>
+          <details class="employee-note">
+            <summary>Read Rachel's note <span aria-hidden="true">+</span></summary>
+            <p>“Have you solved the OSINT challenge The Friend I Couldn't Find? Maybe John knows the correct username.”</p>
+          </details>
+        </article>
+
+        <article class="employee-card" data-search="marco garcia customer success account manager directory sign in name">
+          <div class="employee-card-top">
+            <span class="employee-avatar avatar-olive" aria-hidden="true">MG</span>
+            <span class="employee-team">CUSTOMER SUCCESS</span>
+          </div>
+          <h2>Marco Garcia</h2>
+          <p class="employee-title">Account Manager</p>
+          <details class="employee-note">
+            <summary>Read Marco's note <span aria-hidden="true">+</span></summary>
+            <p>“A familiar name can be easier to remember than the one you need to use. Ask the person directly if you're unsure.”</p>
+          </details>
+        </article>
+
+        <article class="employee-card" data-search="darren watkins jr operations analyst business operations ops">
+          <div class="employee-card-top">
+            <span class="employee-avatar avatar-gold" aria-hidden="true">DW</span>
+            <span class="employee-team">BUSINESS OPERATIONS</span>
+          </div>
+          <h2>Darren Watkins Jr.</h2>
+          <p class="employee-title">Operations Analyst</p>
+          <details class="employee-note">
+            <summary>Read Darren's note <span aria-hidden="true">+</span></summary>
+            <p>“I'm usually around the operations floor. If the team needs a hand, just come say hello.”</p>
+          </details>
+        </article>
+      </section>
+
+      <p class="no-employees" id="no-employees" hidden>No colleagues match that search. Try another name or team.</p>
+    </main>
+
+    <footer class="footer">
+      <span>© 2025 Northstar Group</span>
+      <span>Internal use only</span>
+    </footer>
+  </body>
+</html>

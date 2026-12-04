@@ -51,6 +51,23 @@ function showDashboard(result) {
   notice.textContent = result.notice;
   dashboard.replaceChildren(top, details, notice);
 
+  if (account.role === "Administrator") {
+    const hint = document.createElement("aside");
+    const hintLabel = document.createElement("p");
+    const hintText = document.createElement("p");
+    const directoryLink = document.createElement("a");
+
+    hint.className = "admin-hint";
+    hintLabel.className = "detail-label";
+    hintLabel.textContent = "A note from the team";
+    hintText.textContent = "Still looking for the right account? Someone in the employee directory may know the correct username.";
+    directoryLink.href = "employees.html";
+    directoryLink.className = "directory-link";
+    directoryLink.textContent = "Browse employee notes";
+    hint.append(hintLabel, hintText, directoryLink);
+    dashboard.append(hint);
+  }
+
   if (result.flag) {
     const panel = document.createElement("div");
     const label = document.createElement("p");
@@ -96,31 +113,57 @@ function showDashboard(result) {
   dashboard.hidden = false;
 }
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  formMessage.textContent = "";
-  submitButton.disabled = true;
+if (form) {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    formMessage.textContent = "";
+    submitButton.disabled = true;
 
-  try {
-    const response = await fetch("/api/wrong-account/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        username: form.elements.username.value,
-        password: form.elements.password.value,
-      }),
-    });
-    const result = await response.json();
+    try {
+      const response = await fetch("/api/wrong-account/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: form.elements.username.value,
+          password: form.elements.password.value,
+        }),
+      });
+      const result = await response.json();
 
-    if (!response.ok) {
-      formMessage.textContent = result.error || "Unable to sign in. Please try again.";
-      return;
+      if (!response.ok) {
+        formMessage.textContent = result.error || "Unable to sign in. Please try again.";
+        return;
+      }
+
+      showDashboard(result);
+    } catch (error) {
+      formMessage.textContent = "The sign-in service is unavailable. Please try again.";
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
+
+const employeeSearch = document.getElementById("employee-search");
+if (employeeSearch) {
+  const cards = Array.from(document.querySelectorAll(".employee-card"));
+  const count = document.getElementById("employee-count");
+  const emptyState = document.getElementById("no-employees");
+
+  employeeSearch.addEventListener("input", () => {
+    const query = employeeSearch.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    for (const card of cards) {
+      const searchableText = `${card.textContent} ${card.dataset.search}`.toLowerCase();
+      const matches = searchableText.includes(query);
+      card.hidden = !matches;
+      if (matches) {
+        visibleCount += 1;
+      }
     }
 
-    showDashboard(result);
-  } catch (error) {
-    formMessage.textContent = "The sign-in service is unavailable. Please try again.";
-  } finally {
-    submitButton.disabled = false;
-  }
-});
+    count.textContent = `${visibleCount} ${visibleCount === 1 ? "colleague" : "colleagues"}`;
+    emptyState.hidden = visibleCount !== 0;
+  });
+}

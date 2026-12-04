@@ -1,4 +1,4 @@
-const { findUserForLogin } = require("../../TheWrongAccount/server/database");
+const { findUserForLogin } = require("../../NorthStar/server/database");
 
 function sendJson(res, statusCode, body, headers = {}) {
   res.writeHead(statusCode, {

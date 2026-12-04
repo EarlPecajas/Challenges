@@ -26,7 +26,7 @@ function getDatabase() {
 
       const users = [
         ["admin", "NorthstarAdmin!2025", "Morgan Lee", "Administrator", "IT Operations Lead", "Technology", "NS-0001"],
-        ["johnhackerdoe", "CoffeeAndCode#48", "Jordan Doe", "Employee", "Operations Analyst", "Business Operations", "NS-0482"],
+        ["johnhackerdoe", "CoffeeAndCode#48", "Darren Watkins Jr.", "Employee", "Operations Analyst", "Business Operations", "NS-0482"],
         ["rachelkim", "QuarterlyReview!8", "Rachel Kim", "Employee", "People Partner", "People", "NS-0315"],
         ["marcog", "FieldNotes_260", "Marco Garcia", "Employee", "Account Manager", "Customer Success", "NS-0260"],
       ];
