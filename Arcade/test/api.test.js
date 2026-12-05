@@ -147,7 +147,9 @@ test("built arcade assets hide the flag and remove demo and coin copy", () => {
   const html = fs.readFileSync(path.join(output, "index.html"), "utf8");
   assert.doesNotMatch(html, /INSERT COIN|<strong>99,999 PTS<\/strong>/);
   assert.match(html, /999,999,999 PTS/);
+  assert.match(html, /id="score-value">0000000000<\/strong>/);
   const script = fs.readFileSync(path.join(output, "script.js"), "utf8");
+  assert.match(script, /String\(score\)\.padStart\(10, "0"\)/);
   assert.match(script, /sessionEntries\.push/);
   assert.match(script, /renderCurrentLeaderboard\(\)/);
   assert.match(fs.readFileSync(path.join(output, "style.css"), "utf8"), /leaderboard-row\.session-entry/);

@@ -256,7 +256,7 @@ function loop(time) {
 }
 
 function updateHud() {
-  scoreValue.textContent = String(score).padStart(6, "0");
+  scoreValue.textContent = String(score).padStart(10, "0");
   livesValue.textContent = lives > 0 ? `${"♥ ".repeat(lives).trim()}` : "—";
   livesValue.setAttribute("aria-label", `${lives} ${lives === 1 ? "life" : "lives"}`);
 }
