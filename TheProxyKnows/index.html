@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1020">
+    <meta name="description" content="Vector Link Preview retrieves webpage information and generates a simplified preview.">
+    <title>Vector Link Preview | PWNGENIUS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-blue" aria-hidden="true"></div>
+    <div class="ambient ambient-violet" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="PWNGENIUS home">
+        <span class="brand-mark">V</span>
+        <span>VECTOR <i>/</i> LINK PREVIEW</span>
+      </a>
+      <span class="service-status"><span aria-hidden="true"></span> PREVIEW SERVICE</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">VECTOR WEB TOOLS <span></span> LINK INTELLIGENCE</p>
+        <h1 id="page-title">VECTOR <span>LINK PREVIEW</span></h1>
+        <p class="intro">Need a quick look at a webpage without opening it? Enter a URL below and let Vector generate a preview for you.</p>
+      </section>
+
+      <section class="preview-card" aria-label="URL preview tool">
+        <div class="card-heading">
+          <div class="heading-icon" aria-hidden="true">↗</div>
+          <div>
+            <h2>Preview a webpage</h2>
+            <p>Vector Link Preview retrieves webpage information and generates a simplified preview for easier browsing.</p>
+          </div>
+        </div>
+
+        <form id="preview-form" class="preview-form">
+          <label for="url-input">WEB ADDRESS</label>
+          <div class="input-row">
+            <input id="url-input" name="url" type="url" placeholder="https://example.com/article" autocomplete="url" required>
+            <button id="preview-button" type="submit">
+              <span class="button-label">Preview</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="input-hint">Enter a complete HTTP or HTTPS address.</p>
+        </form>
+
+        <div id="loading" class="loading" role="status" aria-live="polite" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Retrieving page information…</span>
+        </div>
+        <p id="error-message" class="error-message" role="alert" hidden></p>
+
+        <section id="preview-result" class="preview-result" aria-live="polite" hidden>
+          <div class="result-topline">
+            <div class="result-icon" aria-hidden="true">V</div>
+            <div class="result-heading">
+              <span>PAGE PREVIEW</span>
+              <h3 id="result-title"></h3>
+            </div>
+            <span id="result-status" class="result-status"></span>
+          </div>
+          <p id="result-description" class="result-description"></p>
+          <div class="result-url"><span>URL</span><p id="result-url"></p></div>
+          <details class="result-details">
+            <summary>Response details</summary>
+            <pre id="result-content"></pre>
+          </details>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>PWNGENIUS SECURITY LAB</span>
+        <span>VECTOR <i>·</i> LINK PREVIEW</span>
+      </footer>
+    </main>
+  </body>
+</html>

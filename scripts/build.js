@@ -46,14 +46,18 @@ const challengeFiles = {
     "style.css",
     "script.js",
   ],
+  "TheProxyKnows": [
+    "index.html",
+    "style.css",
+    "script.js",
+  ],
 };
 
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
 fs.copyFileSync(path.join(root, "index.html"), path.join(output, "index.html"));
 
-for (const [challenge, files] of Object.entries(challengeFiles)) {
-  const sourceDirectory = path.join(root, challenge);
+function copyChallengeFiles(challenge, sourceDirectory, files) {
   const outputDirectory = path.join(output, challenge);
   fs.mkdirSync(outputDirectory, { recursive: true });
 
@@ -62,6 +66,10 @@ for (const [challenge, files] of Object.entries(challengeFiles)) {
     const outputFile = path.join(outputDirectory, path.basename(file));
     fs.copyFileSync(sourceFile, outputFile);
   }
+}
+
+for (const [challenge, files] of Object.entries(challengeFiles)) {
+  copyChallengeFiles(challenge, path.join(root, challenge), files);
 }
 
 const hoaSource = path.join(root, "HOA");

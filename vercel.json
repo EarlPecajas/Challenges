@@ -152,6 +152,21 @@
       "source": "/challenges/NOVA/",
       "destination": "/NOVA/",
       "permanent": true
+    },
+    {
+      "source": "/TheProxyKnows",
+      "destination": "/TheProxyKnows/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/TheProxyKnows",
+      "destination": "/TheProxyKnows/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/TheProxyKnows/",
+      "destination": "/TheProxyKnows/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -242,6 +257,10 @@
     {
       "source": "/NOVA/",
       "destination": "/NOVA/index.html"
+    },
+    {
+      "source": "/TheProxyKnows/",
+      "destination": "/TheProxyKnows/index.html"
     },
     {
       "source": "/get-flag",
