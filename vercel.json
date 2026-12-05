@@ -154,18 +154,38 @@
       "permanent": true
     },
     {
+      "source": "/Vector",
+      "destination": "/Vector/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/Vector",
+      "destination": "/Vector/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/Vector/",
+      "destination": "/Vector/",
+      "permanent": true
+    },
+    {
       "source": "/TheProxyKnows",
-      "destination": "/TheProxyKnows/",
+      "destination": "/Vector/",
+      "permanent": true
+    },
+    {
+      "source": "/TheProxyKnows/",
+      "destination": "/Vector/",
       "permanent": true
     },
     {
       "source": "/challenges/TheProxyKnows",
-      "destination": "/TheProxyKnows/",
+      "destination": "/Vector/",
       "permanent": true
     },
     {
       "source": "/challenges/TheProxyKnows/",
-      "destination": "/TheProxyKnows/",
+      "destination": "/Vector/",
       "permanent": true
     }
   ],
@@ -259,8 +279,8 @@
       "destination": "/NOVA/index.html"
     },
     {
-      "source": "/TheProxyKnows/",
-      "destination": "/TheProxyKnows/index.html"
+      "source": "/Vector/",
+      "destination": "/Vector/index.html"
     },
     {
       "source": "/get-flag",

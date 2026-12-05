@@ -15,6 +15,40 @@ const PUBLIC_PAGES = new Map([
     content: "Example Domain. This domain is established for illustrative examples.",
   }],
 ]);
+const CHALLENGE_PAGES = new Map([
+  ["/TheLostSignal/", {
+    title: "The Lost Signal",
+    description: "A hidden signal contains a secret. Can you retrieve what was never meant to be seen?",
+  }],
+  ["/SantasUntouchableGift/", {
+    title: "Santa's Untouchable Gift",
+    description: "A little Christmas Eve gift from Santa's workshop.",
+  }],
+  ["/HOA/", {
+    title: "Pwngenius Homeowners Association",
+    description: "Welcome to the Pwngenius Homeowners Association.",
+  }],
+  ["/CookieMonster/", {
+    title: "Cookie Monster's Cookie Club",
+    description: "Join Cookie Monster's Cookie Club for fresh-baked treats and neighborhood rewards.",
+  }],
+  ["/TheForgottenDraft/", {
+    title: "DraftSpace — Notes that find their place",
+    description: "A quiet, thoughtful place to keep your notes and drafts.",
+  }],
+  ["/NorthStar/", {
+    title: "Northstar | Employee Access",
+    description: "Protected access for Northstar employees.",
+  }],
+  ["/Arcade/", {
+    title: "Shatterfield | PWNGENIUS ARCADE",
+    description: "Pilot through the asteroid field and chase the ultimate arcade high score.",
+  }],
+  ["/NOVA/", {
+    title: "NOVA | PWNGENIUS",
+    description: "Explore instruction conflicts in NOVA, a contained offline prompt-injection challenge.",
+  }],
+]);
 
 function sendJson(res, statusCode, body, headers = {}) {
   res.writeHead(statusCode, {
@@ -183,8 +217,38 @@ function internalResponse(url) {
   return jsonResponse(404, { error: "Internal route not found." });
 }
 
-function simulateRequest(url) {
+function previewChallengePage(url, req) {
+  const requestHost = req.headers && req.headers.host;
+  if (typeof requestHost !== "string" || !requestHost.trim()) return null;
+
+  let currentHost;
+  try {
+    currentHost = new URL(`${url.protocol}//${requestHost}`).host.toLowerCase();
+  } catch {
+    return null;
+  }
+  if (url.host.toLowerCase() !== currentHost) return null;
+
+  let route = url.pathname.replace(/\/+$/, "") || "/";
+  if (route.startsWith("/challenges/")) route = route.slice("/challenges".length);
+  if (route !== "/") route += "/";
+
+  const page = CHALLENGE_PAGES.get(route);
+  if (!page) return null;
+
+  return jsonResponse(200, {
+    title: page.title,
+    description: page.description,
+    path: route,
+    site: "Pwngenius challenge page",
+  });
+}
+
+function simulateRequest(url, req) {
   const hostname = url.hostname.toLowerCase().replace(/\.$/, "");
+
+  const challengePage = previewChallengePage(url, req);
+  if (challengePage) return challengePage;
 
   if (INTERNAL_HOSTS.has(hostname)) {
     if (url.protocol !== "http:") {
@@ -275,9 +339,12 @@ module.exports = (req, res) => {
 
   try {
     // This controlled transport models server-side URL routing without opening network connections.
-    const response = simulateRequest(url);
+    const response = simulateRequest(url, req);
     if (!response) {
-      sendJson(res, 502, { success: false, error: "The preview service could not retrieve that page." });
+      sendJson(res, 502, {
+        success: false,
+        error: "Only bundled demo pages and Pwngenius challenge pages on this site can be previewed; arbitrary external sites are not fetched.",
+      });
       return;
     }
 

@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b1020">
-    <meta name="description" content="Vector Link Preview retrieves webpage information and generates a simplified preview.">
-    <title>Vector Link Preview | PWNGENIUS</title>
+    <meta name="description" content="Preview the other challenge pages hosted on this Pwngenius site.">
+    <title>Vector Challenge Preview | PWNGENIUS</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
   </head>
@@ -25,7 +25,7 @@
       <section class="hero" aria-labelledby="page-title">
         <p class="eyebrow">VECTOR WEB TOOLS <span></span> LINK INTELLIGENCE</p>
         <h1 id="page-title">VECTOR <span>LINK PREVIEW</span></h1>
-        <p class="intro">Need a quick look at a webpage without opening it? Enter a URL below and let Vector generate a preview for you.</p>
+        <p class="intro">Need a quick look at another Pwngenius challenge? Enter its URL below and Vector will generate a page preview for you.</p>
       </section>
 
       <section class="preview-card" aria-label="URL preview tool">
@@ -33,20 +33,20 @@
           <div class="heading-icon" aria-hidden="true">↗</div>
           <div>
             <h2>Preview a webpage</h2>
-            <p>Vector Link Preview retrieves webpage information and generates a simplified preview for easier browsing.</p>
+            <p>Preview challenge pages hosted on this Pwngenius site. External websites are not fetched.</p>
           </div>
         </div>
 
         <form id="preview-form" class="preview-form">
           <label for="url-input">WEB ADDRESS</label>
           <div class="input-row">
-            <input id="url-input" name="url" type="url" placeholder="https://example.com/article" autocomplete="url" required>
+            <input id="url-input" name="url" type="url" placeholder="https://your-ctf-domain.com/Arcade/" autocomplete="url" required>
             <button id="preview-button" type="submit">
               <span class="button-label">Preview</span>
               <span class="button-arrow" aria-hidden="true">→</span>
             </button>
           </div>
-          <p class="input-hint">Enter a complete HTTP or HTTPS address.</p>
+          <p class="input-hint">Paste a full URL from another challenge on this site, such as Arcade or NOVA.</p>
         </form>
 
         <div id="loading" class="loading" role="status" aria-live="polite" hidden>

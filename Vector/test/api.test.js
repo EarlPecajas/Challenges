@@ -46,8 +46,8 @@ function withEnvironment(values, callback) {
   }
 }
 
-function preview(url) {
-  return invoke(previewHandler, "POST", { url });
+function preview(url, headers = {}) {
+  return invoke(previewHandler, "POST", { url }, headers);
 }
 
 test("preview validates method, body, URL format, and URL scheme", () => {
@@ -72,6 +72,29 @@ test("the normal preview flow returns a fixture without making external requests
   assert.equal(json(response).preview.title, "Example Domain");
   assert.match(json(response).preview.content, /illustrative examples/i);
   assert.equal(json(response).preview.url, "https://example.com/article");
+});
+
+test("same-site challenge URLs return page summaries without fetching other hosts", () => {
+  const arcade = preview("https://ctf.example/Arcade/", { host: "ctf.example" });
+  assert.equal(arcade.statusCode, 200);
+  assert.equal(json(arcade).preview.title, "Shatterfield | PWNGENIUS ARCADE");
+  assert.match(json(arcade).preview.description, /asteroid field/i);
+  assert.match(json(arcade).preview.content, /"path": "\/Arcade\/"/);
+
+  const localArcade = preview("http://127.0.0.1:4179/Arcade/", { host: "127.0.0.1:4179" });
+  assert.equal(localArcade.statusCode, 200);
+  assert.equal(json(localArcade).preview.title, "Shatterfield | PWNGENIUS ARCADE");
+
+  const legacyRoute = preview("https://ctf.example/challenges/NOVA", { host: "ctf.example" });
+  assert.equal(legacyRoute.statusCode, 200);
+  assert.equal(json(legacyRoute).preview.title, "NOVA | PWNGENIUS");
+
+  const wrongHost = preview("https://external.example/Arcade/", { host: "ctf.example" });
+  assert.equal(wrongHost.statusCode, 502);
+  assert.match(json(wrongHost).error, /arbitrary external sites are not fetched/i);
+
+  const unknownRoute = preview("https://ctf.example/private/", { host: "ctf.example" });
+  assert.equal(unknownRoute.statusCode, 502);
 });
 
 test("the simulated internal service exposes root, status, and robots through the preview route", () => {
@@ -150,6 +173,7 @@ test("unapproved destinations never initiate real network requests", () => {
     const response = preview(url);
     assert.equal(response.statusCode, 502);
     assert.equal(json(response).preview, undefined);
+    assert.match(json(response).error, /arbitrary external sites are not fetched/i);
   }
 
   assert.equal(preview("https://127.0.0.1:8080/internal/").statusCode, 400);
@@ -173,16 +197,22 @@ test("missing environment values return configuration errors without revealing s
 
 test("build, routes, and public assets include the challenge without exposing its secrets", () => {
   const root = path.resolve(__dirname, "..", "..");
-  const output = path.join(root, "dist", "TheProxyKnows");
+  const output = path.join(root, "dist", "Vector");
   const vercel = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"));
   const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 
-  assert.ok(vercel.redirects.some((route) => route.source === "/TheProxyKnows"));
-  assert.ok(vercel.rewrites.some((route) => (
-    route.source === "/TheProxyKnows/" && route.destination === "/TheProxyKnows/index.html"
+  assert.ok(vercel.redirects.some((route) => (
+    route.source === "/Vector" && route.destination === "/Vector/"
   )));
-  assert.match(packageJson.scripts.test, /TheProxyKnows\/test\/api\.test\.js/);
+  assert.ok(vercel.redirects.some((route) => (
+    route.source === "/TheProxyKnows" && route.destination === "/Vector/"
+  )));
+  assert.ok(vercel.rewrites.some((route) => (
+    route.source === "/Vector/" && route.destination === "/Vector/index.html"
+  )));
+  assert.match(packageJson.scripts.test, /Vector\/test\/api\.test\.js/);
   assert.equal(fs.existsSync(path.join(output, "index.html")), true);
+  assert.equal(fs.existsSync(path.join(root, "dist", "TheProxyKnows")), false);
   assert.equal(fs.existsSync(path.join(root, "dist", "internal")), false);
   assert.equal(fs.existsSync(path.join(root, "api", "challenges", "the-proxy-knows", "preview.js")), true);
   assert.equal(vercel.rewrites.some((route) => route.source.startsWith("/internal")), false);
@@ -201,8 +231,8 @@ test("build, routes, and public assets include the challenge without exposing it
   const html = fs.readFileSync(path.join(output, "index.html"), "utf8");
   assert.match(html, /VECTOR <span>LINK PREVIEW<\/span>/);
   assert.doesNotMatch(html, /northstar/i);
-  assert.match(html, /Need a quick look at a webpage without opening it\?/);
-  assert.match(html, /Vector Link Preview retrieves webpage information and generates a simplified preview for easier browsing/);
+  assert.match(html, /another Pwngenius challenge/);
+  assert.match(html, /External websites are not fetched/);
 
   const apiSource = fs.readFileSync(path.join(root, "api", "challenges", "the-proxy-knows", "preview.js"), "utf8");
   assert.doesNotMatch(apiSource, /\bfetch\s*\(|require\(["']node:https?["']\)/);

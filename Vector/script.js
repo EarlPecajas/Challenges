@@ -11,6 +11,10 @@ const resultUrl = document.querySelector("#result-url");
 const resultStatus = document.querySelector("#result-status");
 const resultContent = document.querySelector("#result-content");
 
+if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+  urlInput.placeholder = new URL("/Arcade/", window.location.origin).href;
+}
+
 function renderPreview(preview) {
   resultTitle.textContent = preview.title || "Untitled page";
   resultDescription.textContent = preview.description || "No description was returned.";

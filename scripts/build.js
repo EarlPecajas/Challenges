@@ -46,7 +46,7 @@ const challengeFiles = {
     "style.css",
     "script.js",
   ],
-  "TheProxyKnows": [
+  "Vector": [
     "index.html",
     "style.css",
     "script.js",
