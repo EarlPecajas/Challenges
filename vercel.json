@@ -105,17 +105,37 @@
     },
     {
       "source": "/TheUnbeatableHighScore",
-      "destination": "/TheUnbeatableHighScore/",
+      "destination": "/Arcade/",
+      "permanent": true
+    },
+    {
+      "source": "/TheUnbeatableHighScore/",
+      "destination": "/Arcade/",
       "permanent": true
     },
     {
       "source": "/challenges/TheUnbeatableHighScore",
-      "destination": "/TheUnbeatableHighScore/",
+      "destination": "/Arcade/",
       "permanent": true
     },
     {
       "source": "/challenges/TheUnbeatableHighScore/",
-      "destination": "/TheUnbeatableHighScore/",
+      "destination": "/Arcade/",
+      "permanent": true
+    },
+    {
+      "source": "/Arcade",
+      "destination": "/Arcade/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/Arcade",
+      "destination": "/Arcade/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/Arcade/",
+      "destination": "/Arcade/",
       "permanent": true
     }
   ],
@@ -201,8 +221,8 @@
       "destination": "/SantasUntouchableGift/index.html"
     },
     {
-      "source": "/TheUnbeatableHighScore/",
-      "destination": "/TheUnbeatableHighScore/index.html"
+      "source": "/Arcade/",
+      "destination": "/Arcade/index.html"
     },
     {
       "source": "/get-flag",

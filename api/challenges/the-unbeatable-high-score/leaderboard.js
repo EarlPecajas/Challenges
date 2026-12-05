@@ -1,4 +1,4 @@
-const { getLeaderboard } = require("../../../TheUnbeatableHighScore/server/leaderboard");
+const { getLeaderboard } = require("../../../Arcade/server/leaderboard");
 
 function sendJson(res, statusCode, body, headers = {}) {
   res.writeHead(statusCode, {
@@ -15,11 +15,5 @@ module.exports = async (req, res) => {
     return;
   }
 
-  try {
-    const leaderboard = await getLeaderboard();
-    sendJson(res, 200, leaderboard);
-  } catch (error) {
-    console.error("The Unbeatable High Score leaderboard request failed.", error);
-    sendJson(res, 503, { error: "The leaderboard is temporarily unavailable." });
-  }
+  sendJson(res, 200, { entries: getLeaderboard() });
 };

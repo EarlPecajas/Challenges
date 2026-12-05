@@ -137,10 +137,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .top-one .rank, .top-one .points { color: #ffd96d; }
 .leaderboard-row.top-two .rank, .top-two .points { color: #d3dded; }
 .leaderboard-row.top-three .rank, .top-three .points { color: #d99064; }
-.leaderboard-row.sample .pilot::after { content: " · DEMO"; color: #69758e; font-size: 7px; }
-.leaderboard-row.player-entry { border-color: #4df5e577; }
 .leaderboard-loading { padding: 14px 5px; color: #77849e; font-size: 8px; text-align: center; }
-.leaderboard-status { min-height: 23px; margin: 7px 0 0; color: #75829b; font-size: 8px; line-height: 1.45; }
 .record-note { display: flex; align-items: center; gap: 11px; margin-top: 6px; padding: 11px 12px; border: 1px solid #9a70e144; border-radius: 4px; background: #20173866; }
 .record-note > span { color: var(--purple); font-size: 18px; text-shadow: 0 0 10px #a76bff66; }
 .record-note p { margin: 0; color: #7e8ba6; font-size: 7px; font-weight: 700; line-height: 1.7; letter-spacing: .1em; }

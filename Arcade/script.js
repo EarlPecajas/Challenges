@@ -4,7 +4,6 @@ const overlay = document.querySelector("#screen-overlay");
 const scoreValue = document.querySelector("#score-value");
 const livesValue = document.querySelector("#lives-value");
 const leaderboardList = document.querySelector("#leaderboard-list");
-const leaderboardStatus = document.querySelector("#leaderboard-status");
 const scoreForm = document.querySelector("#score-form");
 const usernameInput = document.querySelector("#username");
 const submitMessage = document.querySelector("#submit-message");
@@ -37,7 +36,6 @@ let asteroids = [];
 let particles = [];
 let player = { x: 0, y: 0, radius: 11, cooldown: 0 };
 let submittedFlag = "";
-let lastSubmittedEntry = null;
 
 function resizeCanvas() {
   const bounds = canvas.getBoundingClientRect();
@@ -151,7 +149,7 @@ function makeAsteroid() {
     y: fromSide ? Math.random() * height * 0.58 : -radius,
     radius,
     vx: fromSide ? (Math.random() < 0.5 ? 1 : -1) * (25 + Math.random() * 38) : (Math.random() - 0.5) * 52,
-    vy: 40 + Math.random() * 55 + Math.min(score / 180, 90),
+    vy: 85 + Math.random() * 110 + Math.min(score / 120, 160),
     rotation: Math.random() * Math.PI * 2,
     spin: (Math.random() - 0.5) * 1.3,
     color: ["#a76bff", "#4df5e5", "#9d90cb"][Math.floor(Math.random() * 3)],
@@ -190,10 +188,13 @@ function update(delta) {
   }
 
   spawnElapsed += delta;
-  const spawnInterval = Math.max(0.42, 1.12 - score / 24000);
+  const spawnInterval = Math.max(0.12, 0.3 - score / 60000);
   if (spawnElapsed >= spawnInterval) {
     spawnElapsed = 0;
-    asteroids.push(makeAsteroid());
+    const asteroidCount = 2 + Math.floor(Math.random() * 3);
+    for (let index = 0; index < asteroidCount; index += 1) {
+      asteroids.push(makeAsteroid());
+    }
   }
 
   shots = shots.filter((shot) => {
@@ -277,7 +278,6 @@ function startGame() {
   flagValue.textContent = "";
   submitMessage.textContent = "";
   copyMessage.textContent = "";
-  lastSubmittedEntry = null;
   updateHud();
   gameState = "playing";
   overlay.hidden = true;
@@ -320,7 +320,7 @@ function formatScore(value) {
   return Number(value).toLocaleString("en-US");
 }
 
-function renderLeaderboard(entries, options = {}) {
+function renderLeaderboard(entries) {
   leaderboardList.replaceChildren();
   const rows = entries.slice(0, 10);
   if (!rows.length) {
@@ -338,8 +338,6 @@ function renderLeaderboard(entries, options = {}) {
     const points = document.createElement("span");
     row.className = "leaderboard-row";
     if (index < 3) row.classList.add(["top-one", "top-two", "top-three"][index]);
-    if (entry.sample) row.classList.add("sample");
-    if (options.highlightId && entry.id === options.highlightId) row.classList.add("player-entry");
     rank.className = "rank";
     rank.textContent = `#${String(index + 1).padStart(2, "0")}`;
     pilot.className = "pilot";
@@ -357,26 +355,13 @@ async function loadLeaderboard() {
     if (!response.ok) throw new Error(`Leaderboard request failed (${response.status}).`);
     const result = await response.json();
     if (!Array.isArray(result.entries)) throw new Error("Leaderboard response was invalid.");
-    const entries = result.entries.slice();
-    if (lastSubmittedEntry && !entries.some((entry) => entry.id === lastSubmittedEntry.id)) {
-      entries.push(lastSubmittedEntry);
-    }
-    entries.sort((left, right) => right.score - left.score);
-    renderLeaderboard(entries, { highlightId: lastSubmittedEntry && lastSubmittedEntry.id });
-    const storageStatus = result.storageConfigured
-      ? "LIVE PILOT SCORES + ARCADE DEMOS"
-      : "DEMO SCORES · PERSISTENT STORAGE NOT CONFIGURED";
-    const ownScoreStatus = lastSubmittedEntry
-      ? ` · YOUR SCORE: ${formatScore(lastSubmittedEntry.score)}`
-      : "";
-    leaderboardStatus.textContent = `${storageStatus}${ownScoreStatus}`;
+    renderLeaderboard(result.entries);
   } catch (error) {
     leaderboardList.replaceChildren();
     const fallback = document.createElement("li");
     fallback.className = "leaderboard-loading";
     fallback.textContent = "LEADERBOARD TEMPORARILY OFFLINE";
     leaderboardList.append(fallback);
-    leaderboardStatus.textContent = "YOUR SCORE CAN STILL BE SUBMITTED.";
     console.error("Could not load the arcade leaderboard:", error);
   }
 }
@@ -396,17 +381,13 @@ async function submitScore(event) {
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || `Score submission failed (${response.status}).`);
 
-    lastSubmittedEntry = result.entry || null;
     if (result.victory === true && typeof result.flag === "string" && result.flag) {
       submittedFlag = result.flag;
       flagValue.textContent = submittedFlag;
       showPanel(document.querySelector("#victory-panel"));
     } else {
-      submitMessage.textContent = result.leaderboardSaved
-        ? "SCORE LOCKED IN. NICE FLIGHT!"
-        : "SCORE ACCEPTED. PERSISTENT LEADERBOARD STORAGE IS OFFLINE.";
+      submitMessage.textContent = `SCORE ${formatScore(result.score)} ACCEPTED. NICE FLIGHT!`;
     }
-    await loadLeaderboard();
   } catch (error) {
     submitMessage.textContent = error.message || "SCORE TRANSMISSION FAILED. TRY AGAIN.";
     console.error("Could not submit the arcade score:", error);

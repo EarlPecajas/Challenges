@@ -36,7 +36,7 @@ const challengeFiles = {
     "style.css",
     "script.js",
   ],
-  "TheUnbeatableHighScore": [
+  "Arcade": [
     "index.html",
     "style.css",
     "script.js",

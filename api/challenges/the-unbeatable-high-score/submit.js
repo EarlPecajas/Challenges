@@ -1,6 +1,4 @@
-const { saveScore } = require("../../../TheUnbeatableHighScore/server/leaderboard");
-
-const WINNING_SCORE = 10000;
+const WINNING_SCORE = 100000;
 const MAX_BODY_BYTES = 2048;
 
 function sendJson(res, statusCode, body, headers = {}) {
@@ -53,17 +51,6 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const username = body.username.trim();
-  let scoreEntry = null;
-  let leaderboardSaved = false;
-  try {
-    const saved = await saveScore(username, body.score);
-    scoreEntry = saved.entry;
-    leaderboardSaved = saved.saved;
-  } catch (error) {
-    console.error("The Unbeatable High Score could not save a leaderboard entry.", error);
-  }
-
   if (body.score >= WINNING_SCORE) {
     const flag = process.env.UNBEATABLE_HIGH_SCORE_FLAG;
     if (!flag || !flag.trim()) {
@@ -76,8 +63,6 @@ module.exports = async (req, res) => {
       victory: true,
       score: body.score,
       flag,
-      entry: scoreEntry,
-      leaderboardSaved,
     });
     return;
   }
@@ -86,7 +71,5 @@ module.exports = async (req, res) => {
     accepted: true,
     victory: false,
     score: body.score,
-    entry: scoreEntry,
-    leaderboardSaved,
   });
 };
