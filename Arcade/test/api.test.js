@@ -145,6 +145,8 @@ test("built arcade assets hide the flag and remove demo and coin copy", () => {
     assert.doesNotMatch(content, /UNBEATABLE_HIGH_SCORE_FLAG|pwngenius\s*\{|DEMO SCORES|· DEMO/i);
   }
   const html = fs.readFileSync(path.join(output, "index.html"), "utf8");
+  assert.match(html, /<title>Shatterfield \| PWNGENIUS ARCADE<\/title>/);
+  assert.match(html, /<h1 id="page-title">SHATTER<span>FIELD<\/span><\/h1>/);
   assert.doesNotMatch(html, /INSERT COIN|<strong>99,999 PTS<\/strong>/);
   assert.match(html, /999,999,999 PTS/);
   assert.match(html, /id="score-value">0000000000<\/strong>/);
