@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070a18">
+    <meta name="description" content="Pilot through the asteroid field and chase the ultimate arcade high score.">
+    <title>The Unbeatable High Score | PWNGENIUS ARCADE</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="starfield" aria-hidden="true"></div>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="PWNGENIUS home"><span class="brand-mark">P</span> PWNGENIUS <span class="brand-separator">/</span> ARCADE</a>
+        <span class="live-status"><i></i> ARCADE ONLINE</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">INSERT COIN <span>◆</span> ONE PILOT. INFINITE ASTEROIDS.</p>
+        <h1 id="page-title">THE UNBEATABLE<br><span>HIGH SCORE</span></h1>
+        <p class="intro-copy">The sector is crawling with rocks. Keep your thrusters hot, your aim true, and make arcade history.</p>
+      </section>
+
+      <section class="arcade-layout" aria-label="Asteroid arcade game">
+        <div class="game-cabinet">
+          <div class="cabinet-topline">
+            <span class="cabinet-label"><i></i> SECTOR 07 — ASTEROID RUN</span>
+            <span class="cabinet-hint">WASD / ARROWS MOVE <b>·</b> SPACE FIRE <b>·</b> ESC PAUSE</span>
+          </div>
+          <div class="hud">
+            <div class="hud-item"><span class="hud-label">SCORE</span><strong id="score-value">000000</strong></div>
+            <div class="hud-center">✦ <span>STARFIGHTER</span> ✦</div>
+            <div class="hud-item hud-lives"><span class="hud-label">HULL</span><strong id="lives-value" aria-label="3 lives">♥ ♥ ♥</strong></div>
+          </div>
+          <div class="screen-wrap">
+            <canvas id="game-canvas" aria-label="Starfighter game. Use WASD or arrow keys to move and spacebar to shoot."></canvas>
+            <div class="screen-overlay" id="screen-overlay">
+              <div class="overlay-card" id="ready-panel">
+                <p class="overlay-kicker">PILOT, YOUR SHIP IS READY</p>
+                <h2>READY<br><span>WHEN YOU ARE</span></h2>
+                <p>Destroy asteroids. Don't let them touch your ship.</p>
+                <button class="button button-primary" id="play-button" type="button">START MISSION <span>▶</span></button>
+              </div>
+              <div class="overlay-card" id="paused-panel" hidden>
+                <p class="overlay-kicker">ENGINES IDLE</p>
+                <h2>PAUSED<span class="blink">_</span></h2>
+                <button class="button button-primary" id="resume-button" type="button">RESUME <span>▶</span></button>
+              </div>
+              <section class="overlay-card results-panel" id="game-over-panel" hidden aria-labelledby="game-over-title">
+                <p class="overlay-kicker">SIGNAL LOST</p>
+                <h2 id="game-over-title">GAME <span>OVER</span></h2>
+                <p class="final-score-line">FINAL SCORE <strong id="final-score">0</strong></p>
+                <form id="score-form">
+                  <label for="username">PILOT CALLSIGN</label>
+                  <div class="submit-row">
+                    <input id="username" name="username" type="text" maxlength="24" autocomplete="nickname" placeholder="Your name" required>
+                    <button class="button button-primary" id="submit-button" type="submit">SUBMIT SCORE</button>
+                  </div>
+                  <p class="form-message" id="submit-message" aria-live="polite"></p>
+                </form>
+                <button class="button button-quiet" id="again-button" type="button">PLAY AGAIN <span>↻</span></button>
+              </section>
+              <section class="overlay-card victory-panel" id="victory-panel" hidden aria-live="polite" aria-labelledby="victory-title">
+                <p class="overlay-kicker">IMPOSSIBLE? NOT FOR YOU.</p>
+                <h2 id="victory-title">UNBELIEVABLE!<br><span>NEW WORLD RECORD!</span></h2>
+                <p class="victory-copy">You just rewrote arcade history. That score is out of this world!</p>
+                <code class="flag-value" id="flag-value"></code>
+                <button class="button button-primary" id="copy-flag" type="button">COPY FLAG</button>
+                <p class="form-message" id="copy-message" aria-live="polite"></p>
+                <button class="button button-quiet" id="victory-again-button" type="button">PLAY AGAIN <span>↻</span></button>
+              </section>
+            </div>
+          </div>
+          <div class="cabinet-controls">
+            <p><span class="control-key">W</span><span class="control-key">A</span><span class="control-key">S</span><span class="control-key">D</span> OR <span class="control-key wide">↑ ↓ ← →</span> MOVE <span class="control-divider">/</span> <span class="control-key wide">SPACE</span> FIRE</p>
+            <button class="pause-button" id="pause-button" type="button" disabled>Ⅱ <span>PAUSE</span></button>
+          </div>
+        </div>
+
+        <aside class="score-card" aria-labelledby="leaderboard-title">
+          <div class="score-card-heading">
+            <div><p class="eyebrow">THE GALACTIC ELITE</p><h2 id="leaderboard-title">HIGH SCORES<span>_</span></h2></div>
+            <span class="trophy" aria-hidden="true">♛</span>
+          </div>
+          <div class="leaderboard-columns"><span>RANK / PILOT</span><span>POINTS</span></div>
+          <ol class="leaderboard-list" id="leaderboard-list" aria-live="polite">
+            <li class="leaderboard-loading">CONNECTING TO ARCADE...</li>
+          </ol>
+          <p class="leaderboard-status" id="leaderboard-status"></p>
+          <div class="record-note"><span>✦</span><p>THE SCORE TO BEAT<br><strong>10,000 PTS</strong></p></div>
+        </aside>
+      </section>
+
+      <footer class="footer"><span>© PWNGENIUS ARCADE</span><span>CAN YOU TOP THE BOARD?</span><span>EST. 1985 <i>✦</i></span></footer>
+    </main>
+  </body>
+</html>

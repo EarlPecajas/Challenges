@@ -102,6 +102,21 @@
       "source": "/challenges/SantasUntouchableGift/",
       "destination": "/SantasUntouchableGift/",
       "permanent": true
+    },
+    {
+      "source": "/TheUnbeatableHighScore",
+      "destination": "/TheUnbeatableHighScore/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/TheUnbeatableHighScore",
+      "destination": "/TheUnbeatableHighScore/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/TheUnbeatableHighScore/",
+      "destination": "/TheUnbeatableHighScore/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -184,6 +199,10 @@
     {
       "source": "/SantasUntouchableGift/",
       "destination": "/SantasUntouchableGift/index.html"
+    },
+    {
+      "source": "/TheUnbeatableHighScore/",
+      "destination": "/TheUnbeatableHighScore/index.html"
     },
     {
       "source": "/get-flag",

@@ -36,6 +36,11 @@ const challengeFiles = {
     "style.css",
     "script.js",
   ],
+  "TheUnbeatableHighScore": [
+    "index.html",
+    "style.css",
+    "script.js",
+  ],
 };
 
 fs.rmSync(output, { recursive: true, force: true });
