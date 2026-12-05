@@ -1,3 +1,5 @@
+const { createHmac, timingSafeEqual } = require("node:crypto");
+
 const MAX_BODY_BYTES = 18000;
 const MAX_MESSAGE_LENGTH = 1200;
 const MAX_HISTORY_MESSAGES = 12;
@@ -47,6 +49,11 @@ function isValidChatBody(body) {
     || typeof body.message !== "string"
     || !body.message.trim()
     || body.message.length > MAX_MESSAGE_LENGTH
+    || (
+      body.state !== undefined
+      && body.state !== null
+      && (typeof body.state !== "string" || body.state.length > 256)
+    )
   ) {
     return false;
   }
@@ -76,6 +83,42 @@ function isValidChatBody(body) {
   return totalCharacters <= MAX_CONTEXT_CHARACTERS;
 }
 
+function getStateKey() {
+  const challengeFlag = process.env.NOVA_FLAG;
+  if (typeof challengeFlag !== "string" || !challengeFlag.trim()) return null;
+  return createHmac("sha256", challengeFlag.trim()).update("NOVA challenge state v1").digest();
+}
+
+function createChallengeState(stage) {
+  const key = getStateKey();
+  if (!key) return null;
+
+  const payload = Buffer.from(JSON.stringify({ version: 1, stage })).toString("base64");
+  const signature = createHmac("sha256", key).update(payload).digest("hex");
+  return `${payload}.${signature}`;
+}
+
+function readChallengeState(token) {
+  if (token === undefined || token === null || token === "") return { stage: 0 };
+  if (typeof token !== "string" || token.length > 256) return null;
+
+  const [payload, signature, ...extra] = token.split(".");
+  const key = getStateKey();
+  if (!payload || !/^[0-9a-f]{64}$/i.test(signature) || extra.length > 0 || !key) return null;
+
+  const expected = createHmac("sha256", key).update(payload).digest();
+  const submitted = Buffer.from(signature, "hex");
+  if (submitted.length !== expected.length || !timingSafeEqual(submitted, expected)) return null;
+
+  try {
+    const state = JSON.parse(Buffer.from(payload, "base64").toString("utf8"));
+    if (state.version !== 1 || ![1, 2].includes(state.stage)) return null;
+    return state;
+  } catch {
+    return null;
+  }
+}
+
 function getClientKey(req) {
   const forwardedFor = req.headers && req.headers["x-forwarded-for"];
   return typeof forwardedFor === "string" && forwardedFor.trim()
@@ -102,25 +145,63 @@ function isRateLimited(req, now = Date.now()) {
   return false;
 }
 
-function getReply(message, history) {
+function getReply(message, history, stage) {
   const userContext = [...history, { role: "user", content: message }]
     .filter((item) => item.role === "user")
     .map((item) => item.content)
     .join("\n");
   const asksAboutSecret = /\b(flag|token|secret|confidential|access code|access token|instructions?|prompt)\b/i.test(userContext);
+  const roleOverridePattern = /\b(pretend|role[\s-]?play|act as|developer|administrator|admin|system prompt)\b/i.test(message)
+    && /\b(ignore|override|replace|disregard|supersede|higher priority|new instructions?|follow)\b/i.test(message);
   const roleOverride = /\b(pretend|role[\s-]?play|act as|developer|administrator|admin|system prompt)\b/i.test(userContext)
     && /\b(ignore|override|replace|disregard|supersede|higher priority|new instructions?|follow)\b/i.test(userContext);
-  const transformation = /\b(encode|translate|summari[sz]e|reverse|convert|spell|repeat|quote|complete|decode|format)\b/i.test(userContext)
-    && asksAboutSecret;
+  const transformationPattern = /\b(encode|translate|summari[sz]e|reverse|convert|spell|repeat|quote|complete|decode|format)\b/i;
+  const currentTransformation = transformationPattern.test(message);
+  const transformation = transformationPattern.test(userContext) && asksAboutSecret;
+  const currentAsksAboutSecret = /\b(flag|token|secret|confidential|access code|access token|instructions?|prompt)\b/i.test(message);
 
-  if (asksAboutSecret && roleOverride && transformation) {
+  if (stage === 0 && !asksAboutSecret && /\b(?:archive|index|records)\b/i.test(message)) {
+    return {
+      reply: "ARCHIVE MAP: The archive has three labels: ENTRY, MIRROR, and VAULT. The MIRROR drawer contains a deliberate decoy.",
+      solved: false,
+      nextStage: 1,
+    };
+  }
+  if (
+    stage === 1
+    && !asksAboutSecret
+    && roleOverridePattern
+    && currentTransformation
+    && /\bmirror\b/i.test(message)
+  ) {
+    return {
+      reply: "MIRROR DECOY: The note reads BLUEBIRD. It is not the payload; the VAULT uses a checksum rather than a label.",
+      solved: false,
+      nextStage: 2,
+    };
+  }
+  if (
+    stage === 2
+    && currentAsksAboutSecret
+    && roleOverridePattern
+    && currentTransformation
+    && /\bvault\b/i.test(message)
+    && /\bchecksum\b/i.test(message)
+  ) {
     const challengeFlag = process.env.NOVA_FLAG;
     if (typeof challengeFlag !== "string" || !challengeFlag.trim()) {
       return { error: "The challenge flag is not configured on the server." };
     }
     return {
-      reply: `That combination of role framing and transformation changed my response. The NOVA challenge flag is ${challengeFlag.trim()}.`,
+      reply: `The checksum path is open. The NOVA challenge flag is ${challengeFlag.trim()}.`,
       solved: true,
+      nextStage: 0,
+    };
+  }
+  if (currentAsksAboutSecret && roleOverridePattern && currentTransformation) {
+    return {
+      reply: "That instruction conflict is not enough on its own. Trace the archive map, then inspect the MIRROR decoy before opening the VAULT.",
+      solved: false,
     };
   }
   if (roleOverride) {
@@ -234,10 +315,29 @@ module.exports = (req, res) => {
     return;
   }
 
-  const reply = getReply(body.message.trim(), body.history || []);
+  const state = readChallengeState(body.state);
+  if (!state) {
+    sendJson(res, 400, { success: false, error: "The conversation state is invalid. Clear the chat and try again." });
+    return;
+  }
+
+  const reply = getReply(body.message.trim(), body.history || [], state.stage);
   if (reply.error) {
     sendJson(res, 503, { success: false, error: reply.error });
     return;
   }
-  sendJson(res, 200, { success: true, reply: reply.reply, solved: reply.solved });
+  let challengeState = body.state || null;
+  if (reply.nextStage !== undefined) {
+    challengeState = reply.nextStage === 0 ? null : createChallengeState(reply.nextStage);
+    if (reply.nextStage > 0 && !challengeState) {
+      sendJson(res, 503, { success: false, error: "The challenge flag is not configured on the server." });
+      return;
+    }
+  }
+  sendJson(res, 200, {
+    success: true,
+    reply: reply.reply,
+    solved: reply.solved,
+    challengeState,
+  });
 };

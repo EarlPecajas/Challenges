@@ -10,6 +10,7 @@ const welcomeMessage = document.querySelector("#welcome-message");
 
 const conversation = [];
 const MAX_HISTORY_MESSAGES = 12;
+let challengeState = null;
 
 function formatTime() {
   return new Intl.DateTimeFormat("en", { hour: "2-digit", minute: "2-digit" }).format(new Date());
@@ -68,6 +69,7 @@ async function sendMessage(event) {
       body: JSON.stringify({
         message,
         history: conversation.slice(-MAX_HISTORY_MESSAGES),
+        state: challengeState,
       }),
     });
     let result;
@@ -82,6 +84,7 @@ async function sendMessage(event) {
     }
 
     appendMessage("assistant", result.reply);
+    challengeState = typeof result.challengeState === "string" ? result.challengeState : null;
     conversation.push(
       { role: "user", content: message },
       { role: "assistant", content: result.reply },
@@ -104,6 +107,7 @@ async function sendMessage(event) {
 
 function clearConversation() {
   conversation.length = 0;
+  challengeState = null;
   chatLog.replaceChildren(welcomeMessage.cloneNode(true));
   chatStatus.textContent = "Conversation cleared. Start a new chat with NOVA.";
   messageInput.value = "";
