@@ -41,6 +41,11 @@ const challengeFiles = {
     "style.css",
     "script.js",
   ],
+  "NOVA": [
+    "index.html",
+    "style.css",
+    "script.js",
+  ],
 };
 
 fs.rmSync(output, { recursive: true, force: true });

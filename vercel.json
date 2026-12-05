@@ -137,6 +137,21 @@
       "source": "/challenges/Arcade/",
       "destination": "/Arcade/",
       "permanent": true
+    },
+    {
+      "source": "/NOVA",
+      "destination": "/NOVA/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/NOVA",
+      "destination": "/NOVA/",
+      "permanent": true
+    },
+    {
+      "source": "/challenges/NOVA/",
+      "destination": "/NOVA/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -223,6 +238,10 @@
     {
       "source": "/Arcade/",
       "destination": "/Arcade/index.html"
+    },
+    {
+      "source": "/NOVA/",
+      "destination": "/NOVA/index.html"
     },
     {
       "source": "/get-flag",

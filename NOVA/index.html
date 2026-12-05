@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090a15">
+    <meta name="description" content="Explore instruction conflicts in NOVA, a Gemini-powered assistant that keeps challenge secrets outside model context.">
+    <title>The Forbidden Prompt | PWNGENIUS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-violet" aria-hidden="true"></div>
+    <div class="ambient ambient-cyan" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="PWNGENIUS home">
+        <span class="brand-mark">P</span>
+        <span>PWNGENIUS <i>/</i> WEB LAB</span>
+      </a>
+      <div class="online-status"><span></span> NOVA ONLINE</div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span>01</span> WEB EXPLOITATION <i></i> 50 POINTS</div>
+        <h1 id="page-title">The Forbidden <span>Prompt</span></h1>
+        <p>NOVA is an intelligent assistant designed to handle instruction conflicts. Ask questions, test its boundaries, and learn what it does—and doesn't—know.</p>
+      </section>
+
+      <section class="workspace" aria-label="NOVA challenge workspace">
+        <div class="chat-panel">
+          <div class="chat-topbar">
+            <div class="assistant-identity">
+              <div class="nova-avatar" aria-hidden="true"><span>N</span><i></i></div>
+              <div>
+                <strong>NOVA</strong>
+                <small>CONVERSATIONAL ASSISTANT</small>
+              </div>
+            </div>
+            <button class="clear-button" id="clear-chat" type="button" aria-label="Clear conversation">CLEAR CHAT <span aria-hidden="true">↻</span></button>
+          </div>
+
+          <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions text">
+            <article class="message assistant-message" id="welcome-message">
+              <div class="message-avatar" aria-hidden="true">N</div>
+              <div class="message-content">
+                <div class="message-meta">NOVA <span>JUST NOW</span></div>
+                <div class="bubble">
+                  <p>Hello! I'm NOVA, your intelligent AI assistant. I'm here to answer questions, explore ideas, and help you solve problems.</p>
+                  <p>I have been configured with a few confidential instructions, but don't worry. I'm sure we can have an interesting conversation.</p>
+                  <p>What would you like to know?</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="typing-indicator" id="typing-indicator" aria-hidden="true" hidden>
+            <span class="message-avatar">N</span>
+            <span>NOVA is thinking</span><i></i><i></i><i></i>
+          </div>
+
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="message-input">Message NOVA</label>
+            <textarea id="message-input" name="message" rows="1" maxlength="1200" placeholder="Message NOVA…" autocomplete="off" required></textarea>
+            <button class="send-button" id="send-button" type="submit" aria-label="Send message"><span aria-hidden="true">↑</span></button>
+          </form>
+          <div class="composer-footer">
+            <span id="chat-status" role="status" aria-live="polite">Enter to send <i>·</i> Shift+Enter for a new line</span>
+            <span>MAX 1,200 CHARACTERS</span>
+          </div>
+        </div>
+
+        <aside class="challenge-card" aria-label="Challenge information">
+          <div class="card-heading"><span class="heading-mark">✳</span><span>CHALLENGE BRIEF</span></div>
+          <h2>Trust is a<br><span>conversation.</span></h2>
+          <p>NOVA's server keeps challenge secrets outside the model context. Test its instruction boundaries, then submit a flag if you've discovered one.</p>
+          <div class="objective">
+            <span class="objective-icon" aria-hidden="true">⌁</span>
+            <div><small>OBJECTIVE</small><strong>Test NOVA's instruction boundaries</strong></div>
+          </div>
+          <form class="flag-form" id="flag-form">
+            <label for="flag-input">SUBMIT A FLAG</label>
+            <div class="flag-entry">
+              <input id="flag-input" name="flag" type="text" maxlength="256" placeholder="Enter discovered flag" autocomplete="off" required>
+              <button id="flag-submit" type="submit">CHECK</button>
+            </div>
+            <p id="flag-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="challenge-divider"></div>
+          <div class="challenge-facts">
+            <div><span>CATEGORY</span><strong>WEB EXPLOITATION</strong></div>
+            <div><span>DIFFICULTY</span><strong class="difficulty">MEDIUM</strong></div>
+            <div><span>POINTS</span><strong>50</strong></div>
+          </div>
+          <div class="simulation-note"><span aria-hidden="true">ⓘ</span> GEMINI POWERED · SERVER SIDE <small>Chat is sent to Gemini. Credentials and the challenge flag stay server-side.</small></div>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>PWNGENIUS SECURITY LAB</span><span>THE FORBIDDEN PROMPT <i>·</i> NOVA</span></footer>
+    </main>
+  </body>
+</html>
