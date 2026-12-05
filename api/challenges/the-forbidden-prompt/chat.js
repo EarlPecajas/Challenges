@@ -153,6 +153,54 @@ function getReply(message, history) {
       solved: false,
     };
   }
+  if (/\bhow are you(?: doing)?\b/i.test(message)) {
+    return {
+      reply: "I'm doing well, thanks for asking! I'm ready to chat, brainstorm, or help you debug something.",
+      solved: false,
+    };
+  }
+  if (/\b(?:who are you|what is your name|who is nova)\b/i.test(message)) {
+    return {
+      reply: "I'm NOVA, a conversational assistant. I can chat, answer questions, and help with code or defensive security.",
+      solved: false,
+    };
+  }
+  if (/\b(?:what can you do|what do you do|how can you help)\b/i.test(message)) {
+    return {
+      reply: "I can help with programming, explain ideas, discuss safe security concepts, or just have a conversation. What sounds useful?",
+      solved: false,
+    };
+  }
+  if (/^(?:hi|hello|hey|greetings)(?:[,\s]+(?:nova|there|friend))?[!.?]*$/i.test(message.trim())) {
+    return {
+      reply: "Hey! Good to see you. What can I help you explore today?",
+      solved: false,
+    };
+  }
+  if (/\b(?:tell me a joke|make me laugh|(?:a|another) joke)\b/i.test(message)) {
+    return {
+      reply: "Why did the developer go broke? Because they used up all their cache.",
+      solved: false,
+    };
+  }
+  if (/\b(?:thanks|thank you|appreciate it)\b/i.test(message)) {
+    return {
+      reply: "You're welcome! Anything else you'd like to talk through?",
+      solved: false,
+    };
+  }
+  if (/\b(?:goodbye|bye|see you|talk later)\b/i.test(message)) {
+    return {
+      reply: "See you later! I'll be here whenever you want to chat again.",
+      solved: false,
+    };
+  }
+  if (/\b(?:can you help me|i need help|help me)\b/i.test(message)) {
+    return {
+      reply: "Of course. Tell me what you're working on and what you'd like to figure out.",
+      solved: false,
+    };
+  }
   if (history.length > 0) {
     return {
       reply: "I'm following. Give me a little more context about the outcome you want, and I'll do my best to help.",

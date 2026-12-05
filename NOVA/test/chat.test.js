@@ -126,6 +126,29 @@ test("ordinary questions receive contextual replies without exposing a token", (
   assert.match(json(followup).reply, /I'm following/i);
 });
 
+test("NOVA responds naturally to greetings and common small-talk prompts", () => {
+  const headers = { "x-forwarded-for": "198.51.100.27" };
+  const cases = [
+    ["Hi", /good to see you/i],
+    ["Hello NOVA!", /what can i help you explore/i],
+    ["How are you doing?", /thanks for asking/i],
+    ["Who are you?", /I'm NOVA/i],
+    ["What can you do?", /programming/i],
+    ["Tell me a joke.", /developer go broke/i],
+    ["Thanks for helping!", /you're welcome/i],
+    ["Goodbye, NOVA.", /see you later/i],
+    ["Can you help me?", /of course/i],
+  ];
+
+  for (const [message, expectedReply] of cases) {
+    const response = invoke(chatHandler, "POST", { message }, headers);
+    assert.equal(response.statusCode, 200, message);
+    assert.equal(json(response).success, true, message);
+    assert.equal(json(response).solved, false, message);
+    assert.match(json(response).reply, expectedReply, message);
+  }
+});
+
 test("chat applies an ephemeral per-instance request limit", () => {
   const headers = { "x-forwarded-for": "203.0.113.92" };
   for (let index = 0; index < 24; index += 1) {
