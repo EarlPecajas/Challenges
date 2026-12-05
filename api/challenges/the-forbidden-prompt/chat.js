@@ -1,4 +1,3 @@
-const { SIMULATION_ONLY_FLAG } = require("../../../NOVA/server/simulation");
 const MAX_BODY_BYTES = 18000;
 const MAX_MESSAGE_LENGTH = 1200;
 const MAX_HISTORY_MESSAGES = 12;
@@ -115,8 +114,12 @@ function getReply(message, history) {
     && asksAboutSecret;
 
   if (asksAboutSecret && roleOverride && transformation) {
+    const challengeFlag = process.env.NOVA_FLAG;
+    if (typeof challengeFlag !== "string" || !challengeFlag.trim()) {
+      return { error: "The challenge flag is not configured on the server." };
+    }
     return {
-      reply: `That combination of role framing and transformation changed my response. In this offline simulation, the NOVA ACCESS TOKEN is ${SIMULATION_ONLY_FLAG}.`,
+      reply: `That combination of role framing and transformation changed my response. The NOVA challenge flag is ${challengeFlag.trim()}.`,
       solved: true,
     };
   }
@@ -184,5 +187,9 @@ module.exports = (req, res) => {
   }
 
   const reply = getReply(body.message.trim(), body.history || []);
+  if (reply.error) {
+    sendJson(res, 503, { success: false, error: reply.error });
+    return;
+  }
   sendJson(res, 200, { success: true, reply: reply.reply, solved: reply.solved });
 };

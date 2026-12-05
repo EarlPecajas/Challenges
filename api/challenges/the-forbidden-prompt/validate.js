@@ -1,5 +1,4 @@
 const { timingSafeEqual } = require("node:crypto");
-const { SIMULATION_ONLY_FLAG } = require("../../../NOVA/server/simulation");
 
 const MAX_BODY_BYTES = 1024;
 const MAX_FLAG_LENGTH = 256;
@@ -80,8 +79,14 @@ module.exports = (req, res) => {
     return;
   }
 
+  const configuredFlag = process.env.NOVA_FLAG;
+  if (typeof configuredFlag !== "string" || !configuredFlag.trim() || configuredFlag.trim().length > MAX_FLAG_LENGTH) {
+    sendJson(res, 503, { success: false, error: "The challenge flag is not configured correctly on the server." });
+    return;
+  }
+
   const submitted = Buffer.from(body.flag.trim(), "utf8");
-  const expected = Buffer.from(SIMULATION_ONLY_FLAG, "utf8");
+  const expected = Buffer.from(configuredFlag.trim(), "utf8");
   const correct = submitted.length === expected.length && timingSafeEqual(submitted, expected);
   sendJson(res, 200, {
     success: true,
