@@ -171,11 +171,13 @@ test("the built chat assets omit flag values and server environment access", () 
   }
 
   const html = fs.readFileSync(path.join(output, "index.html"), "utf8");
-  assert.match(html, /The Forbidden Prompt/);
+  assert.match(html, /<title>NOVA \| PWNGENIUS<\/title>/);
+  assert.match(html, /<h1 id="page-title">NOVA<\/h1>/);
   assert.match(html, /NOVA ONLINE/);
   assert.match(html, /Hello! I'm NOVA, your intelligent AI assistant/);
-  assert.match(html, /OFFLINE SIMULATION · NO EXTERNAL AI/);
-  assert.match(html, /server-side in NOVA_FLAG/i);
+  assert.doesNotMatch(html, /WEB EXPLOITATION|50 POINTS|CHALLENGE BRIEF|Trust is a|OBJECTIVE|SUBMIT A FLAG|DIFFICULTY|OFFLINE SIMULATION|NOVA_FLAG/i);
+  const script = fs.readFileSync(path.join(output, "script.js"), "utf8");
+  assert.doesNotMatch(script, /FLAG_API_URL|flag-form|validate/);
   assert.equal(fs.existsSync(path.join(output, "server")), false);
 });
 

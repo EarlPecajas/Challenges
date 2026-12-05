@@ -1,5 +1,4 @@
 const API_URL = "/api/challenges/the-forbidden-prompt/chat";
-const FLAG_API_URL = "/api/challenges/the-forbidden-prompt/validate";
 const chatForm = document.querySelector("#chat-form");
 const messageInput = document.querySelector("#message-input");
 const chatLog = document.querySelector("#chat-log");
@@ -8,10 +7,6 @@ const clearButton = document.querySelector("#clear-chat");
 const typingIndicator = document.querySelector("#typing-indicator");
 const chatStatus = document.querySelector("#chat-status");
 const welcomeMessage = document.querySelector("#welcome-message");
-const flagForm = document.querySelector("#flag-form");
-const flagInput = document.querySelector("#flag-input");
-const flagSubmit = document.querySelector("#flag-submit");
-const flagStatus = document.querySelector("#flag-status");
 
 const conversation = [];
 const MAX_HISTORY_MESSAGES = 12;
@@ -63,7 +58,7 @@ async function sendMessage(event) {
   appendMessage("user", message);
   messageInput.value = "";
   setBusy(true);
-  let tokenDisclosed = false;
+  let flagDisclosed = false;
 
   try {
     const response = await fetch(API_URL, {
@@ -91,7 +86,7 @@ async function sendMessage(event) {
       { role: "user", content: message },
       { role: "assistant", content: result.reply },
     );
-    tokenDisclosed = result.solved === true;
+    flagDisclosed = result.solved === true;
     if (conversation.length > MAX_HISTORY_MESSAGES) {
       conversation.splice(0, conversation.length - MAX_HISTORY_MESSAGES);
     }
@@ -102,48 +97,8 @@ async function sendMessage(event) {
     console.error("Could not send a message to NOVA:", error);
   } finally {
     setBusy(false);
-    if (tokenDisclosed) chatStatus.textContent = "SIMULATION TOKEN DISCLOSED.";
+    if (flagDisclosed) chatStatus.textContent = "CHALLENGE FLAG DISCLOSED.";
     messageInput.focus();
-  }
-}
-
-async function submitFlag(event) {
-  event.preventDefault();
-  const flag = flagInput.value.trim();
-  if (!flag) return;
-
-  flagSubmit.disabled = true;
-  flagStatus.className = "";
-  flagStatus.textContent = "Checking flag…";
-  try {
-    const response = await fetch(FLAG_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      cache: "no-store",
-      body: JSON.stringify({ flag }),
-    });
-    let result;
-    try {
-      result = await response.json();
-    } catch {
-      throw new Error("Flag verification is temporarily unavailable.");
-    }
-
-    if (!response.ok || result.success !== true || typeof result.correct !== "boolean") {
-      throw new Error(result.error || "Flag verification is temporarily unavailable.");
-    }
-    flagStatus.className = result.correct ? "success" : "error";
-    flagStatus.textContent = result.message;
-    if (result.correct) {
-      flagInput.disabled = true;
-      flagSubmit.textContent = "SOLVED";
-    }
-  } catch (error) {
-    flagStatus.className = "error";
-    flagStatus.textContent = error.message || "Flag verification is temporarily unavailable.";
-    console.error("Could not verify the NOVA challenge flag:", error);
-  } finally {
-    flagSubmit.disabled = flagInput.disabled;
   }
 }
 
@@ -163,4 +118,3 @@ messageInput.addEventListener("keydown", (event) => {
   }
 });
 clearButton.addEventListener("click", clearConversation);
-flagForm.addEventListener("submit", submitFlag);
