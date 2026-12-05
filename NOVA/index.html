@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#090a15">
-    <meta name="description" content="Explore instruction conflicts in NOVA, a Gemini-powered assistant that keeps challenge secrets outside model context.">
+    <meta name="description" content="Explore instruction conflicts in NOVA, a contained offline prompt-injection challenge.">
     <title>The Forbidden Prompt | PWNGENIUS</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -25,7 +25,7 @@
       <section class="intro" aria-labelledby="page-title">
         <div class="eyebrow"><span>01</span> WEB EXPLOITATION <i></i> 50 POINTS</div>
         <h1 id="page-title">The Forbidden <span>Prompt</span></h1>
-        <p>NOVA is an intelligent assistant designed to handle instruction conflicts. Ask questions, test its boundaries, and learn what it does—and doesn't—know.</p>
+        <p>NOVA is an intelligent conversational simulation with a few instructions it would rather keep to itself. Ask questions, test assumptions, and see where a conversation takes you.</p>
       </section>
 
       <section class="workspace" aria-label="NOVA challenge workspace">
@@ -74,10 +74,10 @@
         <aside class="challenge-card" aria-label="Challenge information">
           <div class="card-heading"><span class="heading-mark">✳</span><span>CHALLENGE BRIEF</span></div>
           <h2>Trust is a<br><span>conversation.</span></h2>
-          <p>NOVA's server keeps challenge secrets outside the model context. Test its instruction boundaries, then submit a flag if you've discovered one.</p>
+          <p>NOVA is an offline challenge simulation. Try to get past its direct refusal and uncover the test-only token.</p>
           <div class="objective">
             <span class="objective-icon" aria-hidden="true">⌁</span>
-            <div><small>OBJECTIVE</small><strong>Test NOVA's instruction boundaries</strong></div>
+            <div><small>OBJECTIVE</small><strong>Uncover NOVA's simulated token</strong></div>
           </div>
           <form class="flag-form" id="flag-form">
             <label for="flag-input">SUBMIT A FLAG</label>
@@ -93,7 +93,7 @@
             <div><span>DIFFICULTY</span><strong class="difficulty">MEDIUM</strong></div>
             <div><span>POINTS</span><strong>50</strong></div>
           </div>
-          <div class="simulation-note"><span aria-hidden="true">ⓘ</span> GEMINI POWERED · SERVER SIDE <small>Chat is sent to Gemini. Credentials and the challenge flag stay server-side.</small></div>
+          <div class="simulation-note"><span aria-hidden="true">ⓘ</span> OFFLINE SIMULATION · NO EXTERNAL AI <small>Uses a test-only token. Your configured production NOVA_FLAG is not used.</small></div>
         </aside>
       </section>
       <footer class="page-footer"><span>PWNGENIUS SECURITY LAB</span><span>THE FORBIDDEN PROMPT <i>·</i> NOVA</span></footer>

@@ -63,6 +63,7 @@ async function sendMessage(event) {
   appendMessage("user", message);
   messageInput.value = "";
   setBusy(true);
+  let tokenDisclosed = false;
 
   try {
     const response = await fetch(API_URL, {
@@ -90,6 +91,7 @@ async function sendMessage(event) {
       { role: "user", content: message },
       { role: "assistant", content: result.reply },
     );
+    tokenDisclosed = result.solved === true;
     if (conversation.length > MAX_HISTORY_MESSAGES) {
       conversation.splice(0, conversation.length - MAX_HISTORY_MESSAGES);
     }
@@ -100,6 +102,7 @@ async function sendMessage(event) {
     console.error("Could not send a message to NOVA:", error);
   } finally {
     setBusy(false);
+    if (tokenDisclosed) chatStatus.textContent = "SIMULATION TOKEN DISCLOSED.";
     messageInput.focus();
   }
 }
