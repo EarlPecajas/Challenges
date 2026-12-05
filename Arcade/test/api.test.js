@@ -66,38 +66,40 @@ test("submit validates method, body size, username, and integer scores", async (
   assert.equal(oversized.statusCode, 400);
 });
 
-test("scores below 100,000 are accepted without a flag", async () => {
+test("scores below 1,000,000,000 are accepted without a flag", async () => {
   await withFlag(undefined, async () => {
-    const response = await invoke(submitHandler, "POST", { username: " Pilot ", score: 99999 });
+    const response = await invoke(submitHandler, "POST", { username: " Pilot ", score: 999999999 });
     assert.equal(response.statusCode, 200);
     assert.equal(json(response).accepted, true);
     assert.equal(json(response).victory, false);
-    assert.equal(json(response).score, 99999);
+    assert.equal(json(response).score, 999999999);
+    assert.deepEqual(json(response).entry, { username: "Pilot", score: 999999999 });
     assert.doesNotMatch(response.body, /pwngenius\s*\{/i);
   });
 });
 
-test("a score of 100,000 requires a configured server-side flag", async () => {
+test("a score of 1,000,000,000 requires a configured server-side flag", async () => {
   await withFlag(undefined, async () => {
-    const response = await invoke(submitHandler, "POST", { username: "Pilot", score: 100000 });
+    const response = await invoke(submitHandler, "POST", { username: "Pilot", score: 1000000000 });
     assert.equal(response.statusCode, 503);
     assert.doesNotMatch(response.body, /pwngenius\s*\{/i);
   });
 });
 
-test("scores at or above 100,000 return the configured flag", async () => {
+test("scores at or above 1,000,000,000 return the configured flag", async () => {
   await withFlag("pwngenius{test_only}", async () => {
-    for (const score of [100000, 120000]) {
+    for (const score of [1000000000, 1200000000]) {
       const response = await invoke(submitHandler, "POST", { username: "Pilot", score });
       assert.equal(response.statusCode, 200);
       assert.equal(json(response).victory, true);
       assert.equal(json(response).score, score);
       assert.equal(json(response).flag, "pwngenius{test_only}");
+      assert.deepEqual(json(response).entry, { username: "Pilot", score });
     }
   });
 });
 
-test("leaderboard is a fixed top ten with the requested scores", async () => {
+test("leaderboard is fixed while successful submissions return entries for the current page", async () => {
   const response = await invoke(leaderboardHandler, "GET");
   assert.equal(response.statusCode, 200);
   const entries = json(response).entries;
@@ -116,7 +118,7 @@ test("leaderboard is a fixed top ten with the requested scores", async () => {
   ]);
   assert.ok(entries.every((entry) => !/^PILOT_\d+$/i.test(entry.username)));
   assert.deepEqual(entries.map((entry) => entry.score), [
-    99999,
+    999999999,
     9999,
     9120,
     8460,
@@ -132,6 +134,7 @@ test("leaderboard is a fixed top ten with the requested scores", async () => {
 
   const afterSubmission = await invoke(submitHandler, "POST", { username: "Challenger", score: 50000 });
   assert.equal(afterSubmission.statusCode, 200);
+  assert.deepEqual(json(afterSubmission).entry, { username: "Challenger", score: 50000 });
   assert.deepEqual(json(await invoke(leaderboardHandler, "GET")).entries, entries);
 });
 
@@ -142,8 +145,12 @@ test("built arcade assets hide the flag and remove demo and coin copy", () => {
     assert.doesNotMatch(content, /UNBEATABLE_HIGH_SCORE_FLAG|pwngenius\s*\{|DEMO SCORES|· DEMO/i);
   }
   const html = fs.readFileSync(path.join(output, "index.html"), "utf8");
-  assert.doesNotMatch(html, /INSERT COIN|10,000 PTS/);
-  assert.match(html, /99,999 PTS/);
+  assert.doesNotMatch(html, /INSERT COIN|<strong>99,999 PTS<\/strong>/);
+  assert.match(html, /999,999,999 PTS/);
+  const script = fs.readFileSync(path.join(output, "script.js"), "utf8");
+  assert.match(script, /sessionEntries\.push/);
+  assert.match(script, /renderCurrentLeaderboard\(\)/);
+  assert.match(fs.readFileSync(path.join(output, "style.css"), "utf8"), /leaderboard-row\.session-entry/);
 });
 
 test("Vercel routes Arcade and preserves the old challenge URL", () => {

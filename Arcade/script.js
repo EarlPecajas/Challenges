@@ -36,6 +36,8 @@ let asteroids = [];
 let particles = [];
 let player = { x: 0, y: 0, radius: 11, cooldown: 0 };
 let submittedFlag = "";
+let leaderboardEntries = [];
+let sessionEntries = [];
 
 function resizeCanvas() {
   const bounds = canvas.getBoundingClientRect();
@@ -322,7 +324,7 @@ function formatScore(value) {
 
 function renderLeaderboard(entries) {
   leaderboardList.replaceChildren();
-  const rows = entries.slice(0, 10);
+  const rows = entries;
   if (!rows.length) {
     const empty = document.createElement("li");
     empty.className = "leaderboard-loading";
@@ -338,6 +340,7 @@ function renderLeaderboard(entries) {
     const points = document.createElement("span");
     row.className = "leaderboard-row";
     if (index < 3) row.classList.add(["top-one", "top-two", "top-three"][index]);
+    if (entry.session) row.classList.add("session-entry");
     rank.className = "rank";
     rank.textContent = `#${String(index + 1).padStart(2, "0")}`;
     pilot.className = "pilot";
@@ -349,13 +352,24 @@ function renderLeaderboard(entries) {
   });
 }
 
+function renderCurrentLeaderboard() {
+  const rankedEntries = [...leaderboardEntries, ...sessionEntries]
+    .sort((left, right) => right.score - left.score);
+  const visibleEntries = rankedEntries.slice(0, 10);
+  for (const entry of rankedEntries.slice(10)) {
+    if (entry.session) visibleEntries.push(entry);
+  }
+  renderLeaderboard(visibleEntries);
+}
+
 async function loadLeaderboard() {
   try {
     const response = await fetch(`${API_ROOT}/leaderboard`, { cache: "no-store" });
     if (!response.ok) throw new Error(`Leaderboard request failed (${response.status}).`);
     const result = await response.json();
     if (!Array.isArray(result.entries)) throw new Error("Leaderboard response was invalid.");
-    renderLeaderboard(result.entries);
+    leaderboardEntries = result.entries;
+    renderCurrentLeaderboard();
   } catch (error) {
     leaderboardList.replaceChildren();
     const fallback = document.createElement("li");
@@ -380,13 +394,25 @@ async function submitScore(event) {
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || `Score submission failed (${response.status}).`);
+    if (
+      result.entry === null
+      || typeof result.entry !== "object"
+      || typeof result.entry.username !== "string"
+      || !Number.isSafeInteger(result.entry.score)
+    ) {
+      throw new Error("Score response did not include a valid leaderboard entry.");
+    }
+
+    sessionEntries.push({ ...result.entry, session: true });
+    if (sessionEntries.length > 10) sessionEntries.shift();
+    renderCurrentLeaderboard();
 
     if (result.victory === true && typeof result.flag === "string" && result.flag) {
       submittedFlag = result.flag;
       flagValue.textContent = submittedFlag;
       showPanel(document.querySelector("#victory-panel"));
     } else {
-      submitMessage.textContent = `SCORE ${formatScore(result.score)} ACCEPTED. NICE FLIGHT!`;
+      submitMessage.textContent = `SCORE ${formatScore(result.score)} ADDED TO THIS SESSION'S RANKINGS.`;
     }
   } catch (error) {
     submitMessage.textContent = error.message || "SCORE TRANSMISSION FAILED. TRY AGAIN.";

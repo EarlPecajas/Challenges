@@ -1,5 +1,5 @@
 const LEADERBOARD = Object.freeze([
-  { username: "Nova Rios", score: 99999 },
+  { username: "Nova Rios", score: 999999999 },
   { username: "Miles Chen", score: 9999 },
   { username: "Ari Vega", score: 9120 },
   { username: "Rowan Pike", score: 8460 },

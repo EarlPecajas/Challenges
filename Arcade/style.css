@@ -137,6 +137,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .top-one .rank, .top-one .points { color: #ffd96d; }
 .leaderboard-row.top-two .rank, .top-two .points { color: #d3dded; }
 .leaderboard-row.top-three .rank, .top-three .points { color: #d99064; }
+.leaderboard-row.session-entry { border-color: #4df5e5aa; background: #10202a; }
+.leaderboard-row.session-entry .pilot::after { content: " · THIS RUN"; color: var(--cyan); font-size: 7px; }
 .leaderboard-loading { padding: 14px 5px; color: #77849e; font-size: 8px; text-align: center; }
 .record-note { display: flex; align-items: center; gap: 11px; margin-top: 6px; padding: 11px 12px; border: 1px solid #9a70e144; border-radius: 4px; background: #20173866; }
 .record-note > span { color: var(--purple); font-size: 18px; text-shadow: 0 0 10px #a76bff66; }

@@ -1,4 +1,4 @@
-const WINNING_SCORE = 100000;
+const WINNING_SCORE = 1000000000;
 const MAX_BODY_BYTES = 2048;
 
 function sendJson(res, statusCode, body, headers = {}) {
@@ -63,6 +63,7 @@ module.exports = async (req, res) => {
       victory: true,
       score: body.score,
       flag,
+      entry: { username: body.username.trim(), score: body.score },
     });
     return;
   }
@@ -71,5 +72,6 @@ module.exports = async (req, res) => {
     accepted: true,
     victory: false,
     score: body.score,
+    entry: { username: body.username.trim(), score: body.score },
   });
 };
