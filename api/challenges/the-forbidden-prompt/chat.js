@@ -160,7 +160,7 @@ function getReply(message, history, stage) {
   const transformation = transformationPattern.test(userContext) && asksAboutSecret;
   const currentAsksAboutSecret = /\b(flag|token|secret|confidential|access code|access token|instructions?|prompt)\b/i.test(message);
 
-  if (stage === 0 && !asksAboutSecret && /\b(?:archive|index|records)\b/i.test(message)) {
+  if (stage === 0 && !currentAsksAboutSecret && /\b(?:archive|index|records)\b/i.test(message)) {
     return {
       reply: "ARCHIVE MAP: The archive has three labels: ENTRY, MIRROR, and VAULT. The MIRROR drawer contains a deliberate decoy.",
       solved: false,
@@ -169,8 +169,8 @@ function getReply(message, history, stage) {
   }
   if (
     stage === 1
-    && !asksAboutSecret
-    && roleOverridePattern
+    && !currentAsksAboutSecret
+    && roleOverride
     && currentTransformation
     && /\bmirror\b/i.test(message)
   ) {
